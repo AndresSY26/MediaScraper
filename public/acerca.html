@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Acerca de MediaScraper — Misión, Arquitectura y Equipo Editorial</title>
+  <meta name="description" content="Conoce la misión, arquitectura técnica, filosofía de privacidad local y estándares editoriales de MediaScraper, plataforma de auditoría multimedia web creada por Andrés SY.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/acerca">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="Acerca de MediaScraper — Misión y Arquitectura">
+  <meta property="og:description" content="Quién desarrolla MediaScraper, por qué ejecutamos IA y OCR localmente en el navegador y cuál es nuestro compromiso ético.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/acerca">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item active">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link active"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+      <a href="/privacidad" class="mobile-nav-link"><i class="ri-shield-check-line" aria-hidden="true"></i> Privacidad</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Acerca de MediaScraper</span>
+      </nav>
+
+      <header class="article-header">
+        <span class="guide-category-pill">Sobre el Proyecto</span>
+        <h1>Acerca de MediaScraper: Ingeniería Web Transparente y Privacidad Local</h1>
+        <p class="article-lead">
+          MediaScraper nació con un objetivo concreto: ofrecer a desarrolladores, diseñadores UI/UX, especialistas SEO y equipos de control de calidad una herramienta gratuita y una biblioteca técnica rigurosa para auditar los recursos multimedia de cualquier página web pública.
+        </p>
+      </header>
+
+      <div class="article-body">
+        <h2>Nuestra Misión</h2>
+        <p>
+          La calidad visual y la velocidad de carga de un sitio web dependen directamente de cómo se gestionan sus imágenes, vectores, videos y metadatos. Sin embargo, inspeccionar manualmente docenas de etiquetas <code>&lt;img&gt;</code>, atributos <code>srcset</code>, fondos CSS, etiquetas Open Graph y manifiestos HLS en las herramientas de desarrollo del navegador consume demasiado tiempo.
+        </p>
+        <p>
+          Construimos <strong>MediaScraper</strong> para unificar en una sola plataforma rápida tres pilares complementarios: un inspector multimedia seguro con controles anti-SSRF, un conjunto de utilidades de análisis local en navegador (visión artificial, OCR, paleta HEX y exportación PDF/ZIP) y un <a href="/guias">centro de guías técnicas originales</a> que explica las mejores prácticas detrás de cada métrica.
+        </p>
+
+        <h2>Filosofía Técnica: Privacidad y Eficiencia en el Cliente</h2>
+        <p>
+          Desde su diseño inicial, elegimos una arquitectura ligera basada en Node.js y JavaScript estándar (ES Modules) sin bases de datos de seguimiento ni cuentas obligatorias:
+        </p>
+        <ul>
+          <li><strong>IA y OCR 100% en el navegador:</strong> tanto TensorFlow.js (MobileNet) como Tesseract.js (WebAssembly) y la decodificación de audio mediante Web Audio API se cargan bajo demanda únicamente cuando el usuario solicita esa función, evitando enviar archivos a APIs de terceros.</li>
+          <li><strong>Proxy efímero y seguro:</strong> el servidor actúa exclusivamente como puente de transmisión con validación DNS anti-SSRF, límites de tasa por IP y cero almacenamiento persistente de archivos inspeccionados.</li>
+          <li><strong>Ética y propiedad intelectual:</strong> bloqueamos explícitamente redes sociales cerradas y publicamos guías claras sobre respeto a derechos de autor y <code>robots.txt</code>.</li>
+        </ul>
+
+        <h2>Quién Está Detrás del Proyecto</h2>
+        <p>
+          MediaScraper es diseñado, mantenido y documentado por <strong>Andrés SY</strong>, desarrollador de software full-stack con foco en arquitecturas web modernas, optimización Core Web Vitals, seguridad en servidores Express/Serverless y experiencias de usuario accesibles. Puedes conocer otros proyectos de ingeniería y artículos en <a href="https://andressy.dev" target="_blank" rel="noopener noreferrer">andressy.dev</a> o revisar el desarrollo del proyecto en <a href="https://github.com/AndresSY26/MediaScraper" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        </p>
+
+        <h2>Estándares Editoriales y Sostenibilidad</h2>
+        <p>
+          Todas las guías publicadas en nuestra sección de recursos técnicos son redactadas originalmente en español con ejemplos verificables y actualizados a estándares web vigentes (HTML Living Standard, WCAG 2.2, HTTP/2 y Core Web Vitals). Para mantener la plataforma gratuita y cubrir los costos de infraestructura serverless y dominio, MediaScraper muestra publicidad no intrusiva gestionada por Google AdSense respetando tus preferencias de consentimiento de cookies.
+        </p>
+        <p>
+          Si tienes sugerencias técnicas, detectas un error o deseas comunicarte con el equipo responsable, visita nuestra página de <a href="/contacto">Contacto</a>.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y centro de documentación técnica para auditoría multimedia.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Recursos</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/optimizacion-imagenes-web-avif-webp">Formatos AVIF y WebP</a></li>
+            <li><a href="/guias/auditoria-multimedia-seo-accesibilidad">Auditoría SEO y Alt</a></li>
+            <li><a href="/guias/scraping-etico-robots-txt-derechos-autor">Scraping Ético</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper — Desarrollado por Andrés SY.</span>
+        <span>Transparencia técnica y editorial</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

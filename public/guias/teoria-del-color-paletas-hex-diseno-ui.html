@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Extracción de Paletas HEX y Contraste WCAG 2.2 en Diseño UI — MediaScraper</title>
+  <meta name="description" content="Guía práctica sobre cómo extraer paletas cromáticas HEX dominantes con HTML5 Canvas 2D, organizar tokens CSS semánticos y cumplir relaciones de contraste WCAG 2.2 en modo claro y oscuro.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/guias/teoria-del-color-paletas-hex-diseno-ui">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="Extracción de Paletas HEX y Contraste WCAG 2.2 en Diseño UI">
+  <meta property="og:description" content="Aprende cómo auditar el sistema de color de cualquier sitio web y diseñar temas oscuros y claros accesibles.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/guias/teoria-del-color-paletas-hex-diseno-ui">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Extracción de Paletas HEX y Contraste WCAG 2.2 en Diseño UI",
+    "description": "Guía técnica sobre cuantización de color en Canvas 2D, tokens CSS y criterios de contraste WCAG 2.2.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": { "@type": "Person", "name": "Andrés SY", "url": "https://andressy.dev" },
+    "publisher": { "@type": "Organization", "name": "MediaScraper", "url": "https://media-scraper-seven.vercel.app/" },
+    "mainEntityOfPage": "https://media-scraper-seven.vercel.app/guias/teoria-del-color-paletas-hex-diseno-ui"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item active">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link active"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guias">Guías Técnicas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Paletas HEX y Contraste WCAG 2.2</span>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <span class="guide-category-pill">Diseño UI/UX &amp; Color</span>
+          <h1>Extracción de Paletas HEX y Contraste WCAG 2.2 en Auditorías de Diseño</h1>
+          <p class="article-lead">
+            La coherencia cromática define la identidad visual de una marca digital, pero elegir colores únicamente por estética suele derivar en textos ilegibles o inconsistencias entre modo claro y oscuro. Aquí explicamos cómo auditar colores directamente desde activos gráficos y estructurarlos en tokens accesibles.
+          </p>
+          <div class="article-meta-bar">
+            <span><i class="ri-user-line" aria-hidden="true"></i> Por Andrés SY</span>
+            <span><i class="ri-calendar-line" aria-hidden="true"></i> 16 de diciembre de 2026</span>
+            <span><i class="ri-time-line" aria-hidden="true"></i> 7 minutos de lectura</span>
+          </div>
+        </header>
+
+        <nav class="article-toc" aria-label="Tabla de contenidos">
+          <div class="article-toc-title"><i class="ri-list-ordered" aria-hidden="true"></i> Contenido de esta guía</div>
+          <ol>
+            <li><a href="#muestreo-canvas">Cómo funciona la extracción de paleta HEX con Canvas 2D</a></li>
+            <li><a href="#regla-60-30-10">Equilibrio cromático: la proporción 60-30-10 en interfaces</a></li>
+            <li><a href="#contraste-wcag">Estándares de contraste WCAG 2.2 (AA y AAA)</a></li>
+            <li><a href="#tokens-css">Traduciendo una paleta auditada a Custom Properties CSS</a></li>
+          </ol>
+        </nav>
+
+        <div class="article-body">
+          <h2 id="muestreo-canvas">1. Cómo funciona la extracción de paleta HEX con Canvas 2D</h2>
+          <p>
+            Cuando abres una imagen en el <strong>Editor Canvas</strong> de MediaScraper, el navegador no necesita procesar millones de píxeles a escala real para descubrir los colores representativos. En su lugar, dibuja una versión reducida en un lienzo temporal de 50×50 píxeles, lee su arreglo <code>Uint8ClampedArray</code> (canales R, G, B, A), descarta píxeles semitransparentes (alfa menor a 40) y cuenta la frecuencia de aparición de cada código hexadecimal.
+          </p>
+          <p>
+            Este muestreo submuestreado se completa en menos de 5 milisegundos, devuelve los 5 tonos dominantes listos para copiar con un clic y funciona incluso sin conexión a internet una vez cargada la imagen.
+          </p>
+
+          <h2 id="regla-60-30-10">2. Equilibrio cromático: la proporción 60-30-10 en interfaces</h2>
+          <p>
+            Un error común al diseñar sitios a partir de una paleta extraída de un logotipo o fotografía es repartir los colores saturados en partes iguales, generando fatiga visual. En ingeniería de interfaces profesionales se aplica la proporción <strong>60-30-10</strong>:
+          </p>
+          <ul>
+            <li><strong>60% colores neutros de fondo y superficie:</strong> definen el lienzo principal (por ejemplo, tonos pizarra profundos en modo oscuro o blancos rotos con ligera temperatura fría en modo claro).</li>
+            <li><strong>30% superficies secundarias, bordes y jerarquía tipográfica:</strong> crean separación estructural entre tarjetas, barras de navegación y áreas de lectura sin competir con el contenido.</li>
+            <li><strong>10% color de acento primario y estados semánticos:</strong> reservado para llamadas a la acción principales, enlaces interactivos, indicadores de foco y estados de éxito o alerta.</li>
+          </ul>
+
+          <h2 id="contraste-wcag">3. Estándares de contraste WCAG 2.2 (AA y AAA)</h2>
+          <p>
+            Las Pautas de Accesibilidad para el Contenido Web (WCAG 2.2) establecen relaciones mínimas de luminancia relativa entre el color del primer plano y su fondo inmediato:
+          </p>
+          <div class="table-scroll-wrapper" style="margin: 18px 0 22px;">
+            <table class="spec-table">
+              <caption>Requisitos mínimos de contraste de luminancia WCAG 2.2</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de Elemento</th>
+                  <th scope="col">Nivel AA (Estándar)</th>
+                  <th scope="col">Nivel AAA (Mejorado)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Texto normal (&lt; 18pt o &lt; 14pt negrita)</td>
+                  <td>4.5 : 1</td>
+                  <td>7.0 : 1</td>
+                </tr>
+                <tr>
+                  <td>Texto grande (≥ 18pt o ≥ 14pt negrita)</td>
+                  <td>3.0 : 1</td>
+                  <td>4.5 : 1</td>
+                </tr>
+                <tr>
+                  <td>Componentes UI, bordes de inputs e iconos activos</td>
+                  <td>3.0 : 1</td>
+                  <td>No aplica</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Además, recuerda el criterio WCAG de <strong>no transmitir información únicamente mediante el color</strong>: un error de formulario o un estado de éxito debe acompañarse siempre de un icono claro y un mensaje textual descriptivo para ser comprensible por personas con daltonismo.
+          </p>
+
+          <h2 id="tokens-css">4. Traduciendo una paleta auditada a Custom Properties CSS</h2>
+          <p>
+            En lugar de repetir valores hexadecimales dispersos en decenas de reglas CSS, asigna nombres semánticos por propósito dentro de <code>:root</code> y sobrescríbelos limpiamente mediante un atributo de tema:
+          </p>
+          <pre role="region" aria-label="Ejemplo de tokens semánticos CSS" tabindex="0"><code>:root {
+  --bg-app: #040711;
+  --bg-surface: #0a0f1d;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --accent-primary: #06b6d4;
+}
+
+[data-theme="light"] {
+  --bg-app: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-primary: #090d16;
+  --text-secondary: #475569;
+  --accent-primary: #0284c7;
+}</code></pre>
+          <p>
+            Esta separación entre el valor cromático y su rol funcional te permite ajustar contrastes o renovar la identidad visual de decenas de páginas modificando un único archivo de variables.
+          </p>
+        </div>
+
+        <section class="article-cta-box">
+          <div>
+            <h2>Extrae la paleta HEX de cualquier imagen web</h2>
+            <p>Analiza una URL en MediaScraper, abre cualquier recurso gráfico y pulsa «Editar Imagen» para obtener sus 5 colores dominantes al instante.</p>
+          </div>
+          <a href="/#toolSection" class="btn-primary-lg"><i class="ri-palette-line" aria-hidden="true"></i> Abrir Extractor HEX</a>
+        </section>
+
+        <section class="author-bio-card" aria-label="Sobre el autor">
+          <div class="author-avatar" aria-hidden="true">AS</div>
+          <div>
+            <h3>Andrés SY — Equipo Editorial MediaScraper</h3>
+            <p>Desarrollador UI/UX enfocado en sistemas de diseño accesibles, tokens CSS y rendimiento visual.</p>
+          </div>
+        </section>
+
+        <section class="related-guides-section" aria-labelledby="relatedHeading">
+          <h2 id="relatedHeading">Guías Relacionadas</h2>
+          <div class="editorial-grid-2">
+            <a href="/guias/optimizacion-imagenes-web-avif-webp" class="guide-card">
+              <span class="guide-category-pill">Rendimiento &amp; CWV</span>
+              <h3 class="guide-card-title">Optimización de imágenes web en 2026: AVIF, WebP y SVG</h3>
+              <p class="guide-card-excerpt">Cuándo usar vectores SVG temáticos frente a formatos raster de última generación.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+            <a href="/guias/auditoria-multimedia-seo-accesibilidad" class="guide-card">
+              <span class="guide-category-pill">SEO &amp; Accesibilidad</span>
+              <h3 class="guide-card-title">Auditoría multimedia SEO y accesibilidad WCAG</h3>
+              <p class="guide-card-excerpt">Cómo revisar atributos alt, Open Graph y texto incrustado en banners gráficos.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y biblioteca técnica para auditoría multimedia e ingeniería frontend.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Más Guías</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/streaming-hls-m3u8-mp4-video-web">Video HLS y MP4</a></li>
+            <li><a href="/guias/ia-en-el-navegador-tensorflow-ocr">IA Local y OCR</a></li>
+            <li><a href="/guias/scraping-etico-robots-txt-derechos-autor">Scraping Ético</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper.</span>
+        <span>Artículo técnico original</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

@@ -57,7 +57,7 @@ const candidatePublicDirs = [
 ];
 const publicDir = candidatePublicDirs.find(dir => fs.existsSync(dir)) || candidatePublicDirs[0];
 
-// Cabeceras dedicadas para Service Worker y ads.txt cuando Express sirve estáticos (Render / Local)
+// Cabeceras dedicadas para Service Worker, ads.txt, robots.txt y sitemap.xml cuando Express sirve estáticos (Render / Local)
 app.get('/sw.js', (req, res, next) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Service-Worker-Allowed', '/');
@@ -70,7 +70,19 @@ app.get('/ads.txt', (req, res, next) => {
   next();
 });
 
-app.use(express.static(publicDir));
+app.get('/robots.txt', (req, res, next) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  next();
+});
+
+app.get('/sitemap.xml', (req, res, next) => {
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  next();
+});
+
+app.use(express.static(publicDir, { extensions: ['html'] }));
 
 // Agregador de Rutas API
 app.use(apiRoutes);
@@ -83,13 +95,30 @@ app.use('/api', (req, res) => {
   });
 });
 
-// Fallback a index.html para navegación raíz en caso de acceso directo
+// Fallback a index.html para navegación raíz y hub de guías en caso de acceso directo
 app.get('/', (req, res, next) => {
   const indexPath = path.join(publicDir, 'index.html');
   if (fs.existsSync(indexPath)) {
     return res.sendFile(indexPath);
   }
   return next();
+});
+
+app.get(['/guias', '/guias/'], (req, res, next) => {
+  const guidesIndexPath = path.join(publicDir, 'guias', 'index.html');
+  if (fs.existsSync(guidesIndexPath)) {
+    return res.sendFile(guidesIndexPath);
+  }
+  return next();
+});
+
+// Página 404 personalizada sin anuncios para rutas HTML inexistentes (cumplimiento AdSense)
+app.use((req, res) => {
+  const notFoundPath = path.join(publicDir, '404.html');
+  if (req.method === 'GET' && fs.existsSync(notFoundPath)) {
+    return res.status(404).sendFile(notFoundPath);
+  }
+  return res.status(404).type('text/plain').send('404 - Recurso no encontrado');
 });
 
 // Manejo centralizado de errores

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>IA Local en el Navegador: TensorFlow.js MobileNet y Tesseract OCR — MediaScraper</title>
+  <meta name="description" content="Cómo ejecutar clasificación de imágenes con TensorFlow.js MobileNet y reconocimiento óptico de caracteres (OCR) con Tesseract.js 100% en el navegador con carga diferida y máxima privacidad.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/guias/ia-en-el-navegador-tensorflow-ocr">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="IA Local en el Navegador: TensorFlow.js MobileNet y Tesseract OCR">
+  <meta property="og:description" content="Arquitectura de inferencia local en cliente con WebGL y WebAssembly para proteger la privacidad y mantener Core Web Vitals rápidos.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/guias/ia-en-el-navegador-tensorflow-ocr">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "IA Local en el Navegador: TensorFlow.js MobileNet y Tesseract OCR",
+    "description": "Guía técnica sobre inferencia de visión artificial y OCR ejecutados localmente en el navegador con carga diferida bajo demanda.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": { "@type": "Person", "name": "Andrés SY", "url": "https://andressy.dev" },
+    "publisher": { "@type": "Organization", "name": "MediaScraper", "url": "https://media-scraper-seven.vercel.app/" },
+    "mainEntityOfPage": "https://media-scraper-seven.vercel.app/guias/ia-en-el-navegador-tensorflow-ocr"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item active">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link active"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guias">Guías Técnicas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">IA Local en el Navegador</span>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <span class="guide-category-pill">IA Local &amp; Privacidad</span>
+          <h1>Inteligencia Artificial Local en el Navegador: TensorFlow.js MobileNet y Tesseract OCR</h1>
+          <p class="article-lead">
+            Durante años, incorporar visión artificial o reconocimiento de texto en una aplicación web implicaba subir cada imagen a un servidor externo, pagar por petición y asumir riesgos de privacidad. Hoy, WebGL y WebAssembly permiten ejecutar estos modelos directamente en el navegador del usuario con costo cero de servidor.
+          </p>
+          <div class="article-meta-bar">
+            <span><i class="ri-user-line" aria-hidden="true"></i> Por Andrés SY</span>
+            <span><i class="ri-calendar-line" aria-hidden="true"></i> 16 de diciembre de 2026</span>
+            <span><i class="ri-time-line" aria-hidden="true"></i> 7 minutos de lectura</span>
+          </div>
+        </header>
+
+        <nav class="article-toc" aria-label="Tabla de contenidos">
+          <div class="article-toc-title"><i class="ri-list-ordered" aria-hidden="true"></i> Contenido de esta guía</div>
+          <ol>
+            <li><a href="#ventajas-cliente">Ventajas de la inferencia en cliente frente a APIs en la nube</a></li>
+            <li><a href="#carga-diferida">Carga diferida (Lazy Loading) para proteger el rendimiento inicial</a></li>
+            <li><a href="#mobilenet">Clasificación visual con TensorFlow.js y MobileNet</a></li>
+            <li><a href="#tesseract">Reconocimiento óptico de caracteres con Tesseract.js (WASM)</a></li>
+            <li><a href="#cors-canvas">El requisito de CORS y por qué falla el canvas contaminado</a></li>
+          </ol>
+        </nav>
+
+        <div class="article-body">
+          <h2 id="ventajas-cliente">1. Ventajas de la inferencia en cliente frente a APIs en la nube</h2>
+          <p>
+            Ejecutar modelos compactos de aprendizaje automático directamente dentro de la pestaña del usuario ofrece tres beneficios decisivos para herramientas de auditoría web:
+          </p>
+          <ul>
+            <li><strong>Privacidad por diseño:</strong> los píxeles analizados nunca abandonan el dispositivo hacia APIs de terceros ni se almacenan en servidores para reentrenamiento.</li>
+            <li><strong>Escalabilidad lineal sin cuello de botella:</strong> si mil personas abren el panel de inspección al mismo tiempo, cada navegador aporta su propia CPU/GPU en lugar de saturar una función serverless o disparar facturas de cómputo.</li>
+            <li><strong>Latencia predecible tras la primera carga:</strong> una vez en caché del navegador, clasificar decenas de imágenes consecutivas tarda apenas decenas de milisegundos por elemento.</li>
+          </ul>
+
+          <h2 id="carga-diferida">2. Carga diferida (Lazy Loading) para proteger el rendimiento inicial</h2>
+          <p>
+            El error más grave al integrar librerías como TensorFlow.js o Tesseract.js consiste en incluir sus etiquetas <code>&lt;script&gt;</code> en el <code>&lt;head&gt;</code> de la página principal. Estas librerías pueden superar varios cientos de kilobytes de JavaScript que bloquean el hilo principal y degradan métricas como <strong>INP (Interaction to Next Paint)</strong> y <strong>LCP</strong>, incluso para visitantes que solo están leyendo una guía o haciendo una consulta rápida.
+          </p>
+          <p>
+            La arquitectura correcta —aplicada en MediaScraper— emplea un cargador idempotente bajo demanda:
+          </p>
+          <pre role="region" aria-label="Patrón de carga diferida de librerías IA" tabindex="0"><code>const scriptCache = new Map();
+
+export function loadScriptOnce(src) {
+  if (scriptCache.has(src)) return scriptCache.get(src);
+  const promise = new Promise((resolve, reject) =&gt; {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      scriptCache.delete(src);
+      reject(new Error('Error cargando librería diferida'));
+    };
+    document.head.appendChild(script);
+  });
+  scriptCache.set(src, promise);
+  return promise;
+}</code></pre>
+          <p>
+            Gracias a este patrón, la carga inicial de la página permanece liviana y rápida; el motor neuronal solo se descarga en el instante exacto en que el usuario abre el inspector de una imagen o pulsa el botón de OCR.
+          </p>
+
+          <h2 id="mobilenet">3. Clasificación visual con TensorFlow.js y MobileNet</h2>
+          <p>
+            <strong>MobileNet</strong> es una arquitectura de redes neuronales convolucionales optimizada con convoluciones separables en profundidad (<em>depthwise separable convolutions</em>), diseñada específicamente para dispositivos con recursos acotados. Entrenada sobre ImageNet, permite identificar más de mil categorías de objetos con una huella de memoria reducida.
+          </p>
+          <p>
+            En una auditoría multimedia, estas predicciones ayudan a sugerir descripciones semánticas cuando el sitio inspeccionado omitió por completo el atributo <code>alt</code>, así como a agrupar visualmente inventario de hardware, vehículos, interfaces o fotografía editorial.
+          </p>
+
+          <h2 id="tesseract">4. Reconocimiento óptico de caracteres con Tesseract.js (WASM)</h2>
+          <p>
+            <strong>Tesseract.js</strong> compila el célebre motor OCR Tesseract en <strong>WebAssembly (WASM)</strong> y lo ejecuta en un <em>Web Worker</em> separado del hilo de la interfaz. Esto garantiza que la página continúe respondiendo suavemente mientras se analizan bloques de texto en idiomas como español e inglés (<code>spa+eng</code>).
+          </p>
+          <div class="article-callout">
+            <strong>Consejo para máxima precisión OCR:</strong> El reconocimiento óptico funciona mejor en imágenes con buen contraste entre texto y fondo, resolución horizontal superior a 600 píxeles y tipografías legibles. En banners oscuros con letras muy pequeñas, ampliar o abrir la variante de mayor resolución del <code>srcset</code> antes de ejecutar el escaneo mejora notablemente la tasa de acierto.
+          </div>
+
+          <h2 id="cors-canvas">5. El requisito de CORS y por qué falla el canvas contaminado</h2>
+          <p>
+            Tanto TensorFlow.js como Tesseract.js y el extractor de paletas HEX necesitan leer los valores RGB reales de cada píxel a través de un elemento <code>&lt;canvas&gt;</code>. Por seguridad del navegador, si una imagen se carga desde un origen externo sin la cabecera <code>Access-Control-Allow-Origin</code> y sin el atributo <code>crossorigin="anonymous"</code>, el canvas queda marcado como <em>tainted</em> (contaminado) y cualquier intento de invocar <code>getImageData()</code> lanza un error de seguridad.
+          </p>
+          <p>
+            Servir la vista previa de inspección a través de un proxy de mismo origen con validación anti-SSRF resuelve limpiamente este bloqueo y habilita todas las capacidades locales de edición, cuantización cromática, visión artificial y OCR en una sola experiencia coherente.
+          </p>
+        </div>
+
+        <section class="article-cta-box">
+          <div>
+            <h2>Prueba la IA visual y el OCR local en acción</h2>
+            <p>Analiza cualquier sitio público, abre una imagen en el panel lateral y observa cómo se ejecuta la clasificación y el OCR en tu navegador.</p>
+          </div>
+          <a href="/#toolSection" class="btn-primary-lg"><i class="ri-brain-line" aria-hidden="true"></i> Probar Ahora</a>
+        </section>
+
+        <section class="author-bio-card" aria-label="Sobre el autor">
+          <div class="author-avatar" aria-hidden="true">AS</div>
+          <div>
+            <h3>Andrés SY — Equipo Editorial MediaScraper</h3>
+            <p>Ingeniero de software interesado en WebAssembly, modelos ligeros en el navegador y diseño web enfocado en privacidad.</p>
+          </div>
+        </section>
+
+        <section class="related-guides-section" aria-labelledby="relatedHeading">
+          <h2 id="relatedHeading">Guías Relacionadas</h2>
+          <div class="editorial-grid-2">
+            <a href="/guias/auditoria-multimedia-seo-accesibilidad" class="guide-card">
+              <span class="guide-category-pill">SEO &amp; Accesibilidad</span>
+              <h3 class="guide-card-title">Auditoría multimedia SEO: texto alt, srcset y Open Graph</h3>
+              <p class="guide-card-excerpt">Cómo combinar OCR local con revisión semántica para eliminar texto atrapado en imágenes.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+            <a href="/guias/teoria-del-color-paletas-hex-diseno-ui" class="guide-card">
+              <span class="guide-category-pill">Diseño UI/UX</span>
+              <h3 class="guide-card-title">Extracción de paletas HEX y contraste WCAG 2.2</h3>
+              <p class="guide-card-excerpt">Descubre cómo muestrear píxeles en Canvas 2D y construir sistemas de color accesibles.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y biblioteca técnica para auditoría multimedia e ingeniería frontend.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Más Guías</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/optimizacion-imagenes-web-avif-webp">Formatos AVIF y WebP</a></li>
+            <li><a href="/guias/streaming-hls-m3u8-mp4-video-web">Video HLS y MP4</a></li>
+            <li><a href="/guias/scraping-etico-robots-txt-derechos-autor">Scraping Ético</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper.</span>
+        <span>Artículo técnico original</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

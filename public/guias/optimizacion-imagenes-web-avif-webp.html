@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Optimización de Imágenes Web en 2026: AVIF, WebP, SVG y Core Web Vitals — MediaScraper</title>
+  <meta name="description" content="Guía técnica completa sobre formatos de imagen web (AVIF, WebP, SVG, PNG, JPEG), uso de picture y srcset, fetchpriority y cómo mejorar LCP y CLS en auditorías reales.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/guias/optimizacion-imagenes-web-avif-webp">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="Optimización de Imágenes Web en 2026: AVIF, WebP, SVG y Core Web Vitals">
+  <meta property="og:description" content="Cómo elegir formatos modernos de imagen, configurar entregas responsivas con srcset y reducir el peso visual de tu sitio sin perder calidad.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/guias/optimizacion-imagenes-web-avif-webp">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Optimización de Imágenes Web en 2026: AVIF, WebP, SVG y Core Web Vitals",
+    "description": "Guía técnica sobre formatos de imagen web modernos, estrategias de compresión, etiquetas picture y srcset, y su impacto directo en LCP y CLS.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": {
+      "@type": "Person",
+      "name": "Andrés SY",
+      "url": "https://andressy.dev"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MediaScraper",
+      "url": "https://media-scraper-seven.vercel.app/"
+    },
+    "mainEntityOfPage": "https://media-scraper-seven.vercel.app/guias/optimizacion-imagenes-web-avif-webp"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item active">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link active"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guias">Guías Técnicas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Optimización de Imágenes Web</span>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <span class="guide-category-pill">Rendimiento &amp; Core Web Vitals</span>
+          <h1>Optimización de Imágenes Web en 2026: AVIF, WebP, SVG y Core Web Vitals</h1>
+          <p class="article-lead">
+            En la mayoría de sitios web modernos, las imágenes representan entre el 50% y el 70% de los bytes descargados por el navegador. Optimizar correctamente el formato, las dimensiones intrínsecas y la prioridad de carga es la palanca más rápida y sostenible para llevar tu sitio a puntuaciones verdes en Core Web Vitals.
+          </p>
+          <div class="article-meta-bar">
+            <span><i class="ri-user-line" aria-hidden="true"></i> Por Andrés SY</span>
+            <span><i class="ri-calendar-line" aria-hidden="true"></i> 16 de diciembre de 2026</span>
+            <span><i class="ri-time-line" aria-hidden="true"></i> 8 minutos de lectura</span>
+          </div>
+        </header>
+
+        <nav class="article-toc" aria-label="Tabla de contenidos">
+          <div class="article-toc-title"><i class="ri-list-ordered" aria-hidden="true"></i> Contenido de esta guía</div>
+          <ol>
+            <li><a href="#por-que-importa">Por qué las imágenes dominan el rendimiento web</a></li>
+            <li><a href="#elegir-formato">Cómo elegir entre AVIF, WebP, SVG, PNG y JPEG</a></li>
+            <li><a href="#picture-srcset">Implementación profesional de &lt;picture&gt; y srcset</a></li>
+            <li><a href="#lcp-cls">Impacto directo en LCP, CLS y carga diferida</a></li>
+            <li><a href="#auditoria-practica">Cómo auditar tus imágenes con MediaScraper</a></li>
+          </ol>
+        </nav>
+
+        <div class="article-body">
+          <h2 id="por-que-importa">1. Por qué las imágenes dominan el rendimiento web</h2>
+          <p>
+            Cuando un usuario abre una página desde una conexión móvil 4G o Wi-Fi congestionada, el tiempo hasta que el contenido principal se vuelve visible depende casi siempre de dos factores: el tiempo de respuesta inicial del servidor (TTFB) y la descarga más decodificación del recurso gráfico dominante en pantalla, conocido como <strong>Largest Contentful Paint (LCP)</strong>.
+          </p>
+          <p>
+            El problema rara vez es tener demasiadas imágenes en una página, sino servirlas en formatos heredados o con resoluciones desproporcionadas para el contenedor visual. Un banner fotográfico exportado como PNG sin compresión puede superar fácilmente los 2.4 MB, mientras que el mismo archivo codificado en <strong>AVIF</strong> al tamaño exacto del viewport suele pesar menos de 90 KB con una calidad perceptual prácticamente indistinguible para el ojo humano.
+          </p>
+
+          <h2 id="elegir-formato">2. Cómo elegir entre AVIF, WebP, SVG, PNG y JPEG</h2>
+          <p>
+            No existe un formato único que gane en el 100% de los escenarios. Una arquitectura multimedia madura asigna el códec adecuado según la naturaleza geométrica del recurso:
+          </p>
+          <ul>
+            <li><strong>AVIF (AV1 Image File Format):</strong> basado en fotogramas clave del códec de video AV1. Ofrece la mejor relación calidad/peso en fotografías complejas, degradados suaves y retratos, soportando además transparencia (canal alfa) y color de 10 y 12 bits. Su soporte actual cubre Chrome, Edge, Firefox y Safari modernos.</li>
+            <li><strong>WebP:</strong> desarrollado por Google como sucesor directo de JPEG y PNG. Aunque AVIF logra archivos entre un 15% y un 25% más livianos en promedio, WebP codifica y decodifica más rápido en hardware modesto y mantiene un rendimiento sobresaliente en ilustraciones, miniaturas y gráficos con bordes definidos.</li>
+            <li><strong>SVG (Scalable Vector Graphics):</strong> indispensable para logotipos, iconos, insignias y gráficos técnicos. Al estar basado en XML vectorial, pesa apenas unos kilobytes, escala sin pixelarse en pantallas 4K/Retina y puede estilizarse con variables CSS para adaptarse al modo claro y oscuro.</li>
+            <li><strong>PNG:</strong> conviene reservarlo para capturas de texto pequeño de interfaz donde se exige fidelidad exacta píxel por píxel y ningún artefacto de compresión con pérdida, siempre pasándolo antes por optimizadores como <code>pngquant</code> o <code>oxipng</code>.</li>
+            <li><strong>JPEG progresivo:</strong> sigue siendo útil únicamente como último nivel de respaldo para clientes heredados (como ciertos lectores de correo electrónico o raspadores antiguos de tarjetas Open Graph).</li>
+          </ul>
+
+          <div class="article-callout">
+            <strong>Regla práctica de ingeniería:</strong> Si tu imagen es una fotografía o fondo visual, usa AVIF como primera opción con respaldo en WebP. Si es un icono, diagrama o logotipo de marca, usa SVG limpio y minificado. Evita los archivos GIF animados para demostraciones de producto: un video corto en MP4/WebM con <code>muted</code> y <code>playsinline</code> pesa hasta un 85% menos.
+          </div>
+
+          <h2 id="picture-srcset">3. Implementación profesional de <code>&lt;picture&gt;</code> y <code>srcset</code></h2>
+          <p>
+            Servir un archivo de 2400 píxeles de ancho a un teléfono móvil cuya pantalla tiene 390 píxeles CSS desperdicia ancho de banda, batería y tiempo de decodificación en memoria RAM. La especificación HTML moderna resuelve este problema mediante el elemento <code>&lt;picture&gt;</code> combinado con los atributos <code>srcset</code> y <code>sizes</code>.
+          </p>
+          <pre role="region" aria-label="Ejemplo HTML de picture y srcset" tabindex="0"><code>&lt;picture&gt;
+  &lt;source
+    type="image/avif"
+    srcset="hero-480.avif 480w, hero-960.avif 960w, hero-1440.avif 1440w"
+    sizes="(max-width: 768px) 100vw, 1200px"
+  &gt;
+  &lt;source
+    type="image/webp"
+    srcset="hero-480.webp 480w, hero-960.webp 960w, hero-1440.webp 1440w"
+    sizes="(max-width: 768px) 100vw, 1200px"
+  &gt;
+  &lt;img
+    src="hero-960.jpg"
+    alt="Panel de auditoría multimedia mostrando métricas de compresión"
+    width="1200"
+    height="675"
+    fetchpriority="high"
+    decoding="async"
+  &gt;
+&lt;/picture&gt;</code></pre>
+          <p>
+            Observa tres detalles cruciales en el bloque anterior: primero, el navegador selecciona automáticamente la primera fuente compatible sin descargar las demás; segundo, los atributos <code>width</code> y <code>height</code> permiten calcular la relación de aspecto antes de que llegue el primer byte de la imagen; tercero, <code>fetchpriority="high"</code> eleva la prioridad en la cola de red únicamente para la imagen principal visible en el primer pantallazo.
+          </p>
+
+          <h2 id="lcp-cls">4. Impacto directo en LCP, CLS y carga diferida</h2>
+          <p>
+            Uno de los errores más comunes que observamos al auditar sitios web reales consiste en aplicar <code>loading="lazy"</code> a <strong>todas</strong> las imágenes de la página, incluida la imagen hero superior. Hacer esto penaliza severamente el <strong>LCP</strong> porque obliga al navegador a esperar al cálculo del diseño (layout) antes de iniciar la solicitud de red de la imagen más importante.
+          </p>
+          <p>
+            La estrategia recomendada es clara y determinista:
+          </p>
+          <ol>
+            <li><strong>Above-the-fold (primer pantallazo):</strong> nunca usar <code>loading="lazy"</code>. Asignar <code>fetchpriority="high"</code> solo al candidato principal de LCP y declarar sus dimensiones intrínsecas (<code>width</code> y <code>height</code>).</li>
+            <li><strong>Below-the-fold (galerías, tarjetas inferiores y artículos relacionados):</strong> aplicar <code>loading="lazy"</code> y <code>decoding="async"</code> para que el navegador priorice CSS, tipografías y el contenido inicial.</li>
+            <li><strong>Estabilidad visual (CLS &lt; 0.1):</strong> complementar <code>width</code> y <code>height</code> con <code>height: auto</code> o <code>aspect-ratio</code> en CSS, de modo que el texto y los botones debajo de la imagen jamás salten cuando el recurso termine de cargar.</li>
+          </ol>
+
+          <h2 id="auditoria-practica">5. Cómo auditar tus imágenes paso a paso con MediaScraper</h2>
+          <p>
+            Para comprobar rápidamente el estado real de cualquier página publicada, pega su URL en el <a href="/#toolSection">Inspector Web de MediaScraper</a> y sigue este flujo de diagnóstico:
+          </p>
+          <ol>
+            <li><strong>Revisa los chips de formato generados automáticamente:</strong> si ves una gran proporción de archivos <code>PNG</code> o <code>JPG</code> en lugar de <code>WEBP</code> o <code>AVIF</code>, tienes una oportunidad inmediata de ahorro de peso.</li>
+            <li><strong>Ordena por «Mayor Resolución»:</strong> detecta fotografías de 3000 px o 4000 px que se están mostrando en bloques pequeños y genera variantes intermedias con <code>srcset</code>.</li>
+            <li><strong>Inspecciona el panel lateral de cada recurso clave:</strong> comprueba si los gráficos importantes provienen de <code>&lt;img&gt;</code>, <code>srcset</code> o <code>Background CSS</code> (las imágenes declaradas en CSS ocultas en hojas externas tardan más en ser descubiertas por el escáner de precarga del navegador).</li>
+            <li><strong>Exporta un catálogo PDF de referencia:</strong> documenta el antes y el después de tu optimización para compartirlo con tu equipo de desarrollo o clientes.</li>
+          </ol>
+        </div>
+
+        <section class="article-cta-box">
+          <div>
+            <h2>Pon a prueba las imágenes de tu sitio ahora mismo</h2>
+            <p>Analiza en segundos qué formatos está sirviendo tu página y ordena tus activos por resolución real.</p>
+          </div>
+          <a href="/#toolSection" class="btn-primary-lg"><i class="ri-flashlight-line" aria-hidden="true"></i> Auditar mi Sitio</a>
+        </section>
+
+        <section class="author-bio-card" aria-label="Sobre el autor">
+          <div class="author-avatar" aria-hidden="true">AS</div>
+          <div>
+            <h3>Andrés SY — Desarrollador Full-Stack y Creador de MediaScraper</h3>
+            <p>Ingeniero de software enfocado en arquitectura web, rendimiento Core Web Vitals, seguridad en servidores Node.js e interfaces modernas con IA ejecutada en el cliente. Publica herramientas abiertas y documentación práctica en <a href="https://andressy.dev" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan);">andressy.dev</a>.</p>
+          </div>
+        </section>
+
+        <section class="related-guides-section" aria-labelledby="relatedHeading">
+          <h2 id="relatedHeading">Guías Relacionadas</h2>
+          <div class="editorial-grid-2">
+            <a href="/guias/auditoria-multimedia-seo-accesibilidad" class="guide-card">
+              <span class="guide-category-pill">SEO &amp; Accesibilidad</span>
+              <h3 class="guide-card-title">Auditoría multimedia SEO: texto alt, srcset y Open Graph</h3>
+              <p class="guide-card-excerpt">Aprende a corregir atributos alt vacíos, mejorar tus tarjetas sociales y eliminar texto atrapado en imágenes.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+            <a href="/guias/teoria-del-color-paletas-hex-diseno-ui" class="guide-card">
+              <span class="guide-category-pill">Diseño UI/UX</span>
+              <h3 class="guide-card-title">Paletas HEX y contraste WCAG 2.2 en auditorías de diseño</h3>
+              <p class="guide-card-excerpt">Descubre cómo muestrear colores dominantes en Canvas y asegurar accesibilidad visual en modo claro y oscuro.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y centro de guías técnicas para auditoría multimedia e ingeniería frontend.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Más Guías</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/streaming-hls-m3u8-mp4-video-web">Video HLS y MP4</a></li>
+            <li><a href="/guias/ia-en-el-navegador-tensorflow-ocr">IA Local y OCR</a></li>
+            <li><a href="/guias/scraping-etico-robots-txt-derechos-autor">Scraping Ético</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper.</span>
+        <span>Artículo técnico original</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mediascraper-cache-v3';
+const CACHE_NAME = 'mediascraper-cache-v4';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -10,8 +10,10 @@ const ASSETS_TO_CACHE = [
   '/css/components.css',
   '/css/drawer.css',
   '/css/videoPlayer.css',
+  '/css/content.css',
   '/css/responsive.css',
   '/js/app.js',
+  '/js/contentPage.js',
   '/js/config/constants.js',
   '/js/utils/dom.util.js',
   '/js/services/api.service.js',
@@ -19,6 +21,7 @@ const ASSETS_TO_CACHE = [
   '/js/services/audioExtractor.service.js',
   '/js/services/pdfReport.service.js',
   '/js/components/theme.component.js',
+  '/js/components/consent.component.js',
   '/js/components/history.component.js',
   '/js/components/fullscreen.component.js',
   '/js/components/imageEditor.component.js',
@@ -59,12 +62,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Pass-through estricto para orígenes externos (AdSense, TensorFlow, Tesseract, Fonts), API, ads.txt, robots.txt y Range
+  // Pass-through estricto para orígenes externos (AdSense, TensorFlow, Tesseract, Fonts), API, ads.txt, robots.txt, sitemap.xml y Range
   if (
     reqUrl.origin !== self.location.origin ||
     reqUrl.pathname.startsWith('/api/') ||
     reqUrl.pathname === '/ads.txt' ||
     reqUrl.pathname === '/robots.txt' ||
+    reqUrl.pathname === '/sitemap.xml' ||
     reqUrl.pathname === '/sw.js' ||
     event.request.headers.has('range')
   ) {

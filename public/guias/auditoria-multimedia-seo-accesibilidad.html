@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Auditoría Multimedia SEO y Accesibilidad: Texto Alt, Srcset y Open Graph — MediaScraper</title>
+  <meta name="description" content="Aprende a realizar una auditoría profesional de SEO y accesibilidad multimedia: redacción de atributos alt, nombres de archivo semánticos, metadatos Open Graph y detección de texto en imágenes con OCR.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/guias/auditoria-multimedia-seo-accesibilidad">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="Auditoría Multimedia SEO y Accesibilidad: Texto Alt, Srcset y Open Graph">
+  <meta property="og:description" content="Checklist técnico y metodología práctica para mejorar el posicionamiento en Google Imágenes y cumplir estándares WCAG 2.2.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/guias/auditoria-multimedia-seo-accesibilidad">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Auditoría Multimedia SEO y Accesibilidad: Texto Alt, Srcset y Open Graph",
+    "description": "Metodología práctica para auditar atributos alt, metadatos sociales Open Graph, nombres de archivo y accesibilidad visual.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": { "@type": "Person", "name": "Andrés SY", "url": "https://andressy.dev" },
+    "publisher": { "@type": "Organization", "name": "MediaScraper", "url": "https://media-scraper-seven.vercel.app/" },
+    "mainEntityOfPage": "https://media-scraper-seven.vercel.app/guias/auditoria-multimedia-seo-accesibilidad"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item active">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link active"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guias">Guías Técnicas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Auditoría Multimedia SEO y Accesibilidad</span>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <span class="guide-category-pill">SEO Técnico &amp; Accesibilidad</span>
+          <h1>Auditoría Multimedia SEO y Accesibilidad: Texto Alt, Srcset y Open Graph</h1>
+          <p class="article-lead">
+            Una página puede tener un contenido textual excelente y, aun así, perder tráfico orgánico y excluir a personas con discapacidad visual por descuidar sus activos multimedia. Esta guía detalla cómo auditar sistemáticamente la semántica visual de cualquier sitio web.
+          </p>
+          <div class="article-meta-bar">
+            <span><i class="ri-user-line" aria-hidden="true"></i> Por Andrés SY</span>
+            <span><i class="ri-calendar-line" aria-hidden="true"></i> 16 de diciembre de 2026</span>
+            <span><i class="ri-time-line" aria-hidden="true"></i> 7 minutos de lectura</span>
+          </div>
+        </header>
+
+        <nav class="article-toc" aria-label="Tabla de contenidos">
+          <div class="article-toc-title"><i class="ri-list-ordered" aria-hidden="true"></i> Contenido de esta guía</div>
+          <ol>
+            <li><a href="#texto-alt">Redacción correcta del atributo alt según WCAG 2.2</a></li>
+            <li><a href="#nombres-archivo">Nombres de archivo y rutas URL descriptivas</a></li>
+            <li><a href="#open-graph">Metadatos Open Graph y Twitter Cards</a></li>
+            <li><a href="#texto-en-imagen">El problema del texto incrustado en imágenes y cómo usar OCR</a></li>
+            <li><a href="#checklist">Checklist práctico de auditoría periódica</a></li>
+          </ol>
+        </nav>
+
+        <div class="article-body">
+          <h2 id="texto-alt">1. Redacción correcta del atributo <code>alt</code> según WCAG 2.2</h2>
+          <p>
+            El atributo <code>alt</code> cumple una doble misión crítica: permite que lectores de pantalla como NVDA, JAWS o VoiceOver describan la escena a usuarios ciegos o con baja visión, y brinda a los motores de búsqueda el contexto semántico exacto para indexar la imagen en búsquedas visuales.
+          </p>
+          <p>
+            Sin embargo, un error habitual es rellenar el atributo <code>alt</code> con listas repetitivas de palabras clave (<em>keyword stuffing</em>) o dejarlo ausente por completo. Cuando falta el atributo <code>alt</code>, muchos lectores de pantalla leen en voz alta el nombre crudo del archivo (por ejemplo, <code>IMG_20260418_final_v3.jpg</code>), arruinando la experiencia de lectura.
+          </p>
+          <ul>
+            <li><strong>Imágenes informativas:</strong> describe la información concreta que aporta en el contexto del artículo en 10 a 18 palabras, sin empezar con frases redundantes como «Imagen de...» o «Foto de...».</li>
+            <li><strong>Imágenes puramente decorativas:</strong> incluye siempre un atributo vacío explícito (<code>alt=""</code>) para que las tecnologías de asistencia la ignoren con elegancia.</li>
+            <li><strong>Gráficos y diagramas complejos:</strong> combina un <code>alt</code> conciso con un <code>&lt;figcaption&gt;</code> o un resumen estructurado en texto adyacente que exponga los datos clave.</li>
+          </ul>
+
+          <h2 id="nombres-archivo">2. Nombres de archivo y rutas URL descriptivas</h2>
+          <p>
+            Google analiza la ruta y el nombre del archivo como señal complementaria al contexto del párrafo que rodea la imagen. Comparar <code>/uploads/104928a.webp</code> frente a <code>/assets/comparativa-compresion-avif-webp.webp</code> muestra de inmediato la diferencia en claridad para bots y para tu propio equipo de mantenimiento.
+          </p>
+          <p>
+            Al nombrar recursos gráficos, utiliza exclusivamente minúsculas, separa palabras mediante guiones medios (<code>-</code>), evita espacios o caracteres acentuados codificados con <code>%20</code> y mantén una estructura coherente de directorios.
+          </p>
+
+          <h2 id="open-graph">3. Metadatos Open Graph y Twitter Cards</h2>
+          <p>
+            Cuando tus artículos se comparten en Slack, WhatsApp, LinkedIn, Discover o redes abiertas, las plataformas buscan las etiquetas <code>og:image</code> y <code>twitter:image</code>. Una imagen social mal configurada (o con una URL relativa en lugar de absoluta) provoca tarjetas rotas sin vista previa, reduciendo drásticamente el porcentaje de clics (CTR).
+          </p>
+          <pre role="region" aria-label="Ejemplo de metadatos Open Graph" tabindex="0"><code>&lt;meta property="og:title" content="Guía de Auditoría Multimedia SEO"&gt;
+&lt;meta property="og:description" content="Cómo auditar atributos alt, srcset y metadatos sociales."&gt;
+&lt;meta property="og:image" content="https://tu-dominio.com/assets/portada-seo.jpg"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+          <p>
+            Las dimensiones estándar más estables continúan siendo <strong>1200×630 píxeles</strong> (relación 1.91:1), asegurando que los textos o logotipos importantes queden dentro del área segura central para evitar recortes en miniaturas cuadradas.
+          </p>
+
+          <h2 id="texto-en-imagen">4. El problema del texto incrustado en imágenes y cómo usar OCR</h2>
+          <p>
+            En campañas de marketing, infografías y páginas corporativas es frecuente encontrar tablas de precios, horarios o anuncios importantes renderizados como píxeles dentro de un JPG o PNG. Ese texto es invisible para el buscador de texto del navegador (<code>Ctrl+F</code>), no se adapta a pantallas pequeñas y no puede ser traducido ni leído por lectores de pantalla.
+          </p>
+          <div class="article-callout">
+            <strong>Flujo de remediación con MediaScraper:</strong> Al auditar una página en nuestra herramienta, haz clic en cualquier banner o infografía sospechosa para abrir el panel lateral de inspección y pulsa <strong>«Escanear Texto en la Imagen»</strong>. El motor local Tesseract.js extraerá todo el texto incrustado en segundos para que puedas trasladarlo a HTML semántico real.
+          </div>
+
+          <h2 id="checklist">5. Checklist práctico de auditoría periódica</h2>
+          <ol>
+            <li>Verifica que todas las imágenes de contenido tengan un atributo <code>alt</code> descriptivo y que los iconos decorativos usen <code>alt=""</code> o <code>aria-hidden="true"</code>.</li>
+            <li>Confirma que el atributo <code>og:image</code> utilice HTTPS absoluto y devuelva HTTP 200 sin bloqueos de hotlinking.</li>
+            <li>Detecta y reemplaza banners con párrafos extensos incrustados por HTML + CSS real.</li>
+            <li>Asegúrate de que las imágenes clave aparezcan en etiquetas <code>&lt;img&gt;</code> y no únicamente en <code>background-image</code> de CSS, ya que los motores de búsqueda no indexan fondos CSS como imágenes principales de contenido.</li>
+            <li>Comprueba que ningún píxel rastreador o miniatura rota genere respuestas 404 en la consola de red.</li>
+          </ol>
+        </div>
+
+        <section class="article-cta-box">
+          <div>
+            <h2>Audita los textos alt y metadatos Open Graph de tu página</h2>
+            <p>Usa el inspector de MediaScraper para revisar el atributo <code>alt</code>, el origen HTML y extraer texto OCR de cualquier recurso.</p>
+          </div>
+          <a href="/#toolSection" class="btn-primary-lg"><i class="ri-search-eye-line" aria-hidden="true"></i> Inspeccionar URL</a>
+        </section>
+
+        <section class="author-bio-card" aria-label="Sobre el autor">
+          <div class="author-avatar" aria-hidden="true">AS</div>
+          <div>
+            <h3>Andrés SY — Equipo Editorial MediaScraper</h3>
+            <p>Especialista en ingeniería web, accesibilidad práctica y auditoría técnica de activos digitales.</p>
+          </div>
+        </section>
+
+        <section class="related-guides-section" aria-labelledby="relatedHeading">
+          <h2 id="relatedHeading">Guías Relacionadas</h2>
+          <div class="editorial-grid-2">
+            <a href="/guias/optimizacion-imagenes-web-avif-webp" class="guide-card">
+              <span class="guide-category-pill">Rendimiento &amp; CWV</span>
+              <h3 class="guide-card-title">Optimización de imágenes web en 2026: AVIF, WebP y SVG</h3>
+              <p class="guide-card-excerpt">Domina la compresión moderna y la priorización LCP para sitios ultra rápidos.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+            <a href="/guias/ia-en-el-navegador-tensorflow-ocr" class="guide-card">
+              <span class="guide-category-pill">IA Local</span>
+              <h3 class="guide-card-title">IA local en el navegador: TensorFlow.js MobileNet y Tesseract OCR</h3>
+              <p class="guide-card-excerpt">Cómo funciona la inferencia en cliente para etiquetar imágenes y leer texto con privacidad.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y biblioteca técnica para auditoría multimedia e ingeniería frontend.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Más Guías</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/streaming-hls-m3u8-mp4-video-web">Video HLS y MP4</a></li>
+            <li><a href="/guias/teoria-del-color-paletas-hex-diseno-ui">Paletas HEX y WCAG</a></li>
+            <li><a href="/guias/scraping-etico-robots-txt-derechos-autor">Scraping Ético</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper.</span>
+        <span>Artículo técnico original</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

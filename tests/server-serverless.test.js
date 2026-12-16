@@ -226,6 +226,7 @@ test('8. Validación sintáctica de todos los módulos ES del frontend y Service
 
   const esModulesToVerify = [
     'public/js/app.js',
+    'public/js/contentPage.js',
     'public/js/config/constants.js',
     'public/js/utils/dom.util.js',
     'public/js/services/api.service.js',
@@ -233,6 +234,7 @@ test('8. Validación sintáctica de todos los módulos ES del frontend y Service
     'public/js/services/audioExtractor.service.js',
     'public/js/services/pdfReport.service.js',
     'public/js/components/theme.component.js',
+    'public/js/components/consent.component.js',
     'public/js/components/history.component.js',
     'public/js/components/fullscreen.component.js',
     'public/js/components/imageEditor.component.js',
@@ -248,6 +250,57 @@ test('8. Validación sintáctica de todos los módulos ES del frontend y Service
     const source = fs.readFileSync(absPath, 'utf8');
     execFileSync(process.execPath, ['--input-type=module', '--check'], { input: source });
   }
+});
+
+test('10. Cumplimiento Google AdSense: contenido editorial sustancial, sitemap, páginas legales y 404 sin anuncios', async () => {
+  const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
+  assert.equal(sitemapRes.status, 200);
+  assert.match(sitemapRes.headers.get('content-type') || '', /xml/);
+  const sitemapText = await sitemapRes.text();
+  assert.match(sitemapText, /<urlset/);
+  assert.match(sitemapText, /\/guias\/optimizacion-imagenes-web-avif-webp/);
+  assert.match(sitemapText, /\/privacidad/);
+
+  const editorialRoutes = [
+    '/',
+    '/guias',
+    '/guias/optimizacion-imagenes-web-avif-webp',
+    '/guias/auditoria-multimedia-seo-accesibilidad',
+    '/guias/streaming-hls-m3u8-mp4-video-web',
+    '/guias/ia-en-el-navegador-tensorflow-ocr',
+    '/guias/teoria-del-color-paletas-hex-diseno-ui',
+    '/guias/scraping-etico-robots-txt-derechos-autor'
+  ];
+
+  for (const route of editorialRoutes) {
+    const res = await fetch(`${baseUrl}${route}`);
+    assert.equal(res.status, 200, `Ruta editorial ${route} debe devolver 200`);
+    const html = await res.text();
+    assert.match(html, /<link rel="canonical"/, `${route} debe incluir enlace canonical`);
+    assert.match(html, /application\/ld\+json/, `${route} debe incluir datos estructurados JSON-LD`);
+    assert.match(html, /ca-pub-2369620196115106/, `${route} debe incluir verificación AdSense`);
+    const h1Matches = html.match(/<h1[\s>]/g) || [];
+    assert.equal(h1Matches.length, 1, `${route} debe tener exactamente un <h1>`);
+    const plainText = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const wordCount = plainText.split(' ').length;
+    assert.ok(wordCount >= 400, `${route} debe tener contenido editorial sustancial (>=400 palabras, actual: ${wordCount})`);
+  }
+
+  // Páginas legales y contacto: accesibles 200 y sin scripts de anuncios automáticos
+  const legalRoutes = ['/acerca', '/contacto', '/privacidad', '/terminos'];
+  for (const route of legalRoutes) {
+    const res = await fetch(`${baseUrl}${route}`);
+    assert.equal(res.status, 200, `Ruta legal ${route} debe devolver 200`);
+    const html = await res.text();
+    assert.doesNotMatch(html, /adsbygoogle\.js/, `No servir Auto Ads en ruta legal/utilidad ${route}`);
+  }
+
+  // Pantalla 404 personalizada: HTTP 404 y estrictamente sin anuncios AdSense
+  const notFoundHtmlRes = await fetch(`${baseUrl}/ruta-inexistente-para-prueba`);
+  assert.equal(notFoundHtmlRes.status, 404);
+  const notFoundHtml = await notFoundHtmlRes.text();
+  assert.match(notFoundHtml, /404/);
+  assert.doesNotMatch(notFoundHtml, /adsbygoogle\.js/, 'Nunca servir anuncios de Google en pantallas 404');
 });
 
 test('9. Compatibilidad Render: node server.js sin VERCEL levanta servidor HTTP propio y responde /api/health', async () => {

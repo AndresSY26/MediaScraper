@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Página no encontrada (404) — MediaScraper</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item">Guías Técnicas</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="error-page-card" aria-labelledby="error404Title">
+        <span class="error-code-badge">404</span>
+        <h1 id="error404Title" style="font-size: 1.7rem; font-weight: 800; color: var(--text-primary);">Página no encontrada</h1>
+        <p style="color: var(--text-secondary); max-width: 480px; line-height: 1.65;">
+          La dirección que buscas no existe o fue movida. Puedes volver al Inspector Multimedia o explorar nuestras guías técnicas actualizadas.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px;">
+          <a href="/" class="btn-primary-lg"><i class="ri-home-4-line" aria-hidden="true"></i> Volver al Inicio</a>
+          <a href="/guias" class="btn-secondary-lg"><i class="ri-book-open-line" aria-hidden="true"></i> Ver Guías Técnicas</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

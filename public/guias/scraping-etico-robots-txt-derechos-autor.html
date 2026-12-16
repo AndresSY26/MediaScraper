@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Web Scraping Responsable, robots.txt, SSRF y Derechos de Autor — MediaScraper</title>
+  <meta name="description" content="Guía esencial de buenas prácticas técnicas y legales en auditoría y extracción web: respeto a robots.txt, límites de tasa, prevención de SSRF, licencias Creative Commons y cumplimiento DMCA.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/guias/scraping-etico-robots-txt-derechos-autor">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="Web Scraping Responsable, robots.txt, SSRF y Derechos de Autor">
+  <meta property="og:description" content="Marco técnico, ético y legal para auditar sitios web públicos sin afectar infraestructuras ni vulnerar la propiedad intelectual.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/guias/scraping-etico-robots-txt-derechos-autor">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Web Scraping Responsable, robots.txt, SSRF y Derechos de Autor",
+    "description": "Principios técnicos y legales de inspección web ética: robots.txt, rate limiting, prevención SSRF y licencias de propiedad intelectual.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": { "@type": "Person", "name": "Andrés SY", "url": "https://andressy.dev" },
+    "publisher": { "@type": "Organization", "name": "MediaScraper", "url": "https://media-scraper-seven.vercel.app/" },
+    "mainEntityOfPage": "https://media-scraper-seven.vercel.app/guias/scraping-etico-robots-txt-derechos-autor"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item active">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link active"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guias">Guías Técnicas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Web Scraping Responsable</span>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <span class="guide-category-pill">Ética, Seguridad &amp; Legalidad</span>
+          <h1>Web Scraping Responsable, <code>robots.txt</code>, Prevención SSRF y Derechos de Autor</h1>
+          <p class="article-lead">
+            La inspección automatizada de páginas públicas es una práctica habitual en buscadores, auditorías SEO, pruebas de calidad y archivado académico. Sin embargo, para que sea legítima y segura requiere respetar estrictamente la infraestructura destino, las licencias de propiedad intelectual y las defensas contra vulnerabilidades de servidor.
+          </p>
+          <div class="article-meta-bar">
+            <span><i class="ri-user-line" aria-hidden="true"></i> Por Andrés SY</span>
+            <span><i class="ri-calendar-line" aria-hidden="true"></i> 16 de diciembre de 2026</span>
+            <span><i class="ri-time-line" aria-hidden="true"></i> 8 minutos de lectura</span>
+          </div>
+        </header>
+
+        <nav class="article-toc" aria-label="Tabla de contenidos">
+          <div class="article-toc-title"><i class="ri-list-ordered" aria-hidden="true"></i> Contenido de esta guía</div>
+          <ol>
+            <li><a href="#acceso-publico">Diferencia entre auditoría de datos públicos y acceso no autorizado</a></li>
+            <li><a href="#robots-txt">Cómo interpretar correctamente <code>robots.txt</code> y límites de tasa</a></li>
+            <li><a href="#propiedad-intelectual">Propiedad intelectual, licencias Creative Commons y DMCA</a></li>
+            <li><a href="#seguridad-ssrf">Seguridad en el servidor: defensa contra SSRF y DNS Rebinding</a></li>
+            <li><a href="#estandares-mediascraper">Estándares de cumplimiento que aplica MediaScraper</a></li>
+          </ol>
+        </nav>
+
+        <div class="article-body">
+          <h2 id="acceso-publico">1. Diferencia entre auditoría de datos públicos y acceso no autorizado</h2>
+          <p>
+            Existe una frontera técnica y ética muy clara: consultar HTML públicamente accesible para inspeccionar encabezados, metadatos, formatos de imagen o enlaces rotos en sitios propios, de clientes o portales abiertos es una práctica estándar de ingeniería web. En cambio, intentar evadir muros de pago, eludir autenticación, resolver CAPTCHAs de forma automatizada o recolectar datos personales privados vulnera tanto las buenas prácticas como las normativas de protección de datos.
+          </p>
+
+          <h2 id="robots-txt">2. Cómo interpretar correctamente <code>robots.txt</code> y límites de tasa</h2>
+          <p>
+            El archivo <code>/robots.txt</code> ubicado en la raíz de un dominio comunica las preferencias del propietario sobre qué rutas pueden ser rastreadas automáticamente. Aunque es un estándar cooperativo, todo desarrollador responsable lo consulta antes de diseñar un rastreador recurrente y aplica límites de concurrencia bajos para nunca degradar el rendimiento del sitio evaluado.
+          </p>
+          <ul>
+            <li><strong>Control de concurrencia:</strong> limita las peticiones simultáneas por dominio (por ejemplo, lotes pequeños de 3 a 4 subpáginas como máximo) y establece tiempos máximos de espera (<em>timeouts</em>).</li>
+            <li><strong>Respeto a códigos HTTP 403 y 429:</strong> si un servidor responde <code>403 Forbidden</code> o <code>429 Too Many Requests</code>, detén la consulta inmediatamente en lugar de reintentar de forma agresiva.</li>
+            <li><strong>Evita el hotlinking abusivo:</strong> no incrustes recursos de terceros en sitios de alto tráfico consumiendo el ancho de banda del servidor original.</li>
+          </ul>
+
+          <h2 id="propiedad-intelectual">3. Propiedad intelectual, licencias Creative Commons y DMCA</h2>
+          <p>
+            Que una fotografía, ilustración o video sea visible en un navegador web <strong>no significa que sea de dominio público</strong>. Por defecto, casi toda obra original está protegida por derechos de autor desde el momento de su creación.
+          </p>
+          <p>
+            Antes de reutilizar un recurso multimedia fuera de una auditoría interna o documentación técnica, verifica siempre qué licencia lo acompaña:
+          </p>
+          <ul>
+            <li><strong>Dominio Público / CC0:</strong> como gran parte del archivo fotográfico de la NASA o bibliotecas con renuncia explícita de derechos.</li>
+            <li><strong>Creative Commons (CC BY, CC BY-SA):</strong> permiten reutilización siempre que se atribuya al autor original y se respeten las condiciones de licencia derivada o uso no comercial (NC).</li>
+            <li><strong>Todos los derechos reservados:</strong> requiere autorización escrita del titular antes de republicar o explotar comercialmente el recurso.</li>
+          </ul>
+
+          <h2 id="seguridad-ssrf">4. Seguridad en el servidor: defensa contra SSRF y DNS Rebinding</h2>
+          <p>
+            Cualquier servicio backend que acepte una URL proporcionada por un usuario para inspeccionarla debe protegerse contra <strong>Server-Side Request Forgery (SSRF)</strong>. Sin esta defensa, un atacante podría introducir direcciones como <code>http://127.0.0.1</code> o <code>http://169.254.169.254/latest/meta-data/</code> para sondear servicios internos o credenciales de la nube.
+          </p>
+          <div class="article-callout">
+            <strong>Defensa en profundidad:</strong> Una validación robusta exige comprobar el protocolo (<code>http:</code> o <code>https:</code> únicamente), restringir puertos a valores estándar (80, 443, 8080, 8443), resolver el DNS antes de abrir el socket para bloquear todas las IPs privadas/reservadas (IPv4 e IPv6 mapeadas) y revalidar cada redirección HTTP intermedia.
+          </div>
+
+          <h2 id="estandares-mediascraper">5. Estándares de cumplimiento que aplica MediaScraper</h2>
+          <p>
+            MediaScraper materializa estos principios directamente en su código de producción: bloquea redes sociales cerradas sujetas a restricciones de terceros, impone límites de tasa por IP, prohíbe la escritura arbitraria en el servidor, no almacena archivos de terceros y ofrece un canal abierto de <a href="/contacto">Contacto y Reportes DMCA</a> para atender cualquier solicitud de propietarios de sitios web. Puedes leer el detalle legal completo en nuestros <a href="/terminos">Términos y Condiciones de Uso</a>.
+          </p>
+        </div>
+
+        <section class="article-cta-box">
+          <div>
+            <h2>¿Listo para auditar tu propio sitio de forma segura?</h2>
+            <p>Usa MediaScraper sobre tus proyectos web o portales de dominio público como NASA para probar el flujo completo.</p>
+          </div>
+          <a href="/#toolSection" class="btn-primary-lg"><i class="ri-shield-check-line" aria-hidden="true"></i> Ir al Inspector</a>
+        </section>
+
+        <section class="author-bio-card" aria-label="Sobre el autor">
+          <div class="author-avatar" aria-hidden="true">AS</div>
+          <div>
+            <h3>Andrés SY — Equipo Editorial MediaScraper</h3>
+            <p>Desarrollador full-stack especializado en seguridad aplicativa (anti-SSRF/XSS), arquitectura Node.js y ética digital.</p>
+          </div>
+        </section>
+
+        <section class="related-guides-section" aria-labelledby="relatedHeading">
+          <h2 id="relatedHeading">Guías Relacionadas</h2>
+          <div class="editorial-grid-2">
+            <a href="/guias/auditoria-multimedia-seo-accesibilidad" class="guide-card">
+              <span class="guide-category-pill">SEO &amp; Accesibilidad</span>
+              <h3 class="guide-card-title">Auditoría multimedia SEO: texto alt, srcset y Open Graph</h3>
+              <p class="guide-card-excerpt">Aplica auditorías éticas para mejorar la accesibilidad y el posicionamiento orgánico de tu web.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+            <a href="/guias/ia-en-el-navegador-tensorflow-ocr" class="guide-card">
+              <span class="guide-category-pill">IA Local</span>
+              <h3 class="guide-card-title">IA local en el navegador: TensorFlow.js y Tesseract OCR</h3>
+              <p class="guide-card-excerpt">Cómo ejecutar visión artificial en el cliente respetando la privacidad de tus datos.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y biblioteca técnica para auditoría multimedia e ingeniería frontend.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Más Guías</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/optimizacion-imagenes-web-avif-webp">Formatos AVIF y WebP</a></li>
+            <li><a href="/guias/streaming-hls-m3u8-mp4-video-web">Video HLS y MP4</a></li>
+            <li><a href="/guias/teoria-del-color-paletas-hex-diseno-ui">Paletas HEX y WCAG</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper.</span>
+        <span>Artículo técnico original</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>

@@ -7,4 +7,9 @@ Allow: /
 User-agent: *
 Allow: /
 Allow: /ads.txt
+Allow: /sitemap.xml
+Allow: /guias
+Allow: /guias/
 Disallow: /api/
+
+Sitemap: https://media-scraper-seven.vercel.app/sitemap.xml

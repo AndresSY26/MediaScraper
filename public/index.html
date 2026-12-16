@@ -3,14 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>MediaScraper — Extractor de Multimedia Web</title>
-  <meta name="description" content="Herramienta avanzada de web scraping para extraer, previsualizar y exportar imágenes y videos de cualquier sitio web.">
+  <title>MediaScraper — Auditoría Multimedia Web, Guías Técnicas e Inspección con IA</title>
+  <meta name="description" content="Plataforma y centro de recursos técnicos para auditar imágenes, videos, paletas HEX, texto OCR y formatos multimedia web (AVIF, WebP, HLS) con procesamiento local y guías de optimización SEO.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/">
+
+  <!-- Open Graph & Twitter Cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="MediaScraper — Auditoría Multimedia Web, Guías Técnicas e Inspección con IA">
+  <meta property="og:description" content="Inspecciona activos multimedia públicos, analiza resoluciones, extrae paletas HEX, ejecuta OCR local con Tesseract.js y aprende mejores prácticas de Core Web Vitals y SEO multimedia.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MediaScraper — Auditoría Multimedia Web e Inspección con IA">
+  <meta name="twitter:description" content="Herramienta de inspección técnica multimedia y biblioteca de guías sobre AVIF, WebP, HLS, accesibilidad y web scraping responsable.">
+  <meta name="twitter:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
 
   <!-- PWA Manifest & Theme Color -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#040711" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <!-- Google Consent Mode v2 Defaults (antes de scripts de publicidad) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
 
   <!-- Google AdSense Verification & Script -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106"
@@ -29,67 +59,159 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Datos Estructurados JSON-LD (WebApplication, Organization y FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MediaScraper",
+        "url": "https://media-scraper-seven.vercel.app/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+        "inLanguage": "es",
+        "description": "Plataforma web gratuita para auditar e inspeccionar recursos multimedia públicos, formatos AVIF/WebP/HLS, metadatos SEO, paletas cromáticas HEX y texto OCR directamente desde el navegador.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Andrés SY",
+          "url": "https://andressy.dev"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué tipo de recursos multimedia detecta MediaScraper en una auditoría web?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MediaScraper analiza el HTML público de una URL para detectar imágenes en etiquetas img, atributos srcset y picture, fondos CSS, metadatos Open Graph y Twitter Cards, así como videos HTML5 en MP4, WebM y transmisiones adaptativas HLS (.m3u8), filtrando automáticamente píxeles rastreadores menores a 16x16 píxeles."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿La clasificación con IA y el OCR suben mis imágenes a servidores externos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Tanto el modelo de visión por computador MobileNet (TensorFlow.js) como el motor de reconocimiento óptico de caracteres (Tesseract.js) y el extractor de paletas HEX en Canvas se ejecutan 100% en el navegador de tu dispositivo bajo demanda."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué MediaScraper restringe redes sociales como YouTube, Instagram, X, TikTok o Facebook?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MediaScraper está diseñado exclusivamente para auditoría técnica, QA, accesibilidad y curaduría ética en sitios web abiertos. Restringimos plataformas sociales cerradas para respetar sus Términos de Servicio, medidas técnicas de protección y derechos de propiedad intelectual."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el modo de Scraping Profundo sin sobrecargar el sitio destino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El Scraping Profundo recorre únicamente enlaces internos del mismo dominio con un límite acotado de subpáginas en lotes pequeños, aplicando presupuestos estrictos de tiempo, validación anti-SSRF y límites de tamaño para proteger tanto el servidor origen como la estabilidad de la consulta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo usar los archivos inspeccionados para proyectos comerciales?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solo si eres titular de los derechos, cuentas con autorización explícita del propietario del sitio o el material posee una licencia libre compatible (como Creative Commons o dominio público). El usuario es responsable de respetar las leyes de derechos de autor vigentes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="app-container">
 
     <!-- Navbar / Header -->
     <header class="navbar">
-      <a href="#landingSection" class="brand" aria-label="MediaScraper Inicio">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
         <div class="brand-logo-wrapper">
-          <img src="assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" />
+          <img src="assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
         </div>
         <span class="brand-title">MediaScraper</span>
       </a>
 
       <nav class="nav-links-desktop" aria-label="Navegación Principal">
-        <a href="#landingSection" class="nav-link-item active">Inicio</a>
-        <a href="#toolSection" class="nav-link-item">Extraer</a>
-        <a href="#featuresSection" class="nav-link-item">Capacidades</a>
+        <a href="#toolSection" class="nav-link-item active">Inspector Web</a>
+        <a href="/guias" class="nav-link-item">Guías Técnicas</a>
+        <a href="#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
       </nav>
 
       <div class="nav-actions">
-        <button id="pwaInstallBtn" class="btn-pwa" style="display: none;">
-          <i class="ri-download-cloud-line"></i> Instalar App
+        <button id="pwaInstallBtn" type="button" class="btn-pwa" style="display: none;">
+          <i class="ri-download-cloud-line" aria-hidden="true"></i> Instalar App
         </button>
 
         <!-- History Dropdown -->
         <div class="history-dropdown-wrapper">
-          <button id="historyDropdownBtn" class="icon-btn" title="Historial Reciente" aria-label="Historial Reciente">
-            <i class="ri-history-line"></i>
+          <button id="historyDropdownBtn" type="button" class="icon-btn" title="Historial Reciente" aria-label="Historial Reciente">
+            <i class="ri-history-line" aria-hidden="true"></i>
           </button>
           <div id="historyMenu" class="history-menu">
             <div class="history-header">
-              <span><i class="ri-time-line"></i> Historial Reciente</span>
-              <button id="clearHistoryBtn" class="text-link-btn">Limpiar</button>
+              <span><i class="ri-time-line" aria-hidden="true"></i> Historial Reciente</span>
+              <button id="clearHistoryBtn" type="button" class="text-link-btn">Limpiar</button>
             </div>
             <div id="historyList" class="history-list"></div>
           </div>
         </div>
 
-        <button id="themeToggleBtn" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
-          <i id="themeIcon" class="ri-moon-clear-line"></i>
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
         </button>
       </div>
     </header>
 
+    <!-- Navegación Móvil Accesible -->
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="#toolSection" class="mobile-nav-link active"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas (6 Artículos)</a>
+      <a href="#faqSection" class="mobile-nav-link"><i class="ri-questionnaire-line" aria-hidden="true"></i> Preguntas Frecuentes</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de MediaScraper</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto y DMCA</a>
+      <a href="/privacidad" class="mobile-nav-link"><i class="ri-shield-check-line" aria-hidden="true"></i> Política de Privacidad</a>
+    </nav>
+
     <main>
       <!-- HERO PRESENTATION SECTION -->
       <section id="landingSection" class="hero-section">
+        <div class="hero-badge">
+          <i class="ri-shield-check-line" aria-hidden="true"></i> Auditoría Multimedia Web, Core Web Vitals e IA Local
+        </div>
         <h1 class="hero-title">
-          Extrae y Guarda Recursos Multimedia de <span class="accent-text">Cualquier Sitio Web</span>
+          Inspecciona, Audita y Optimiza Activos Multimedia de <span class="accent-text">Cualquier Sitio Web</span>
         </h1>
         <p class="hero-subtitle">
-          Obtén instantáneamente imágenes en máxima calidad, videos HD y archivos ocultos con inspección por IA visual, visualizador interactivo y compresión rápida a tu dispositivo.
+          Analiza en segundos las imágenes, etiquetas <code>srcset</code>, metadatos Open Graph, videos HTML5 y paletas cromáticas de páginas públicas. Todo complementado con IA visual local en tu navegador, OCR sin envío de datos a terceros y guías técnicas de ingeniería web.
         </p>
 
         <!-- CTA Action Group -->
         <div class="hero-cta-group">
           <a href="#toolSection" class="btn-primary-lg">
-            <i class="ri-flashlight-line"></i> Iniciar Extracción Ahora
+            <i class="ri-flashlight-line" aria-hidden="true"></i> Iniciar Auditoría Ahora
           </a>
-          <a href="#featuresSection" class="btn-secondary-lg">
-            <i class="ri-play-circle-line"></i> Ver Capacidades
+          <a href="/guias" class="btn-secondary-lg">
+            <i class="ri-book-open-line" aria-hidden="true"></i> Leer Guías Técnicas
           </a>
         </div>
 
@@ -97,168 +219,119 @@
         <div class="steps-container">
           <div class="step-card">
             <div class="step-badge">01</div>
-            <div class="step-icon"><i class="ri-clipboard-line"></i></div>
-            <h4 class="step-title">Pega la URL</h4>
-            <p class="step-desc">Copia cualquier enlace web e ingrésalo en el buscador.</p>
+            <div class="step-icon"><i class="ri-clipboard-line" aria-hidden="true"></i></div>
+            <h2 class="step-title">Ingresa una URL Pública</h2>
+            <p class="step-desc">Pega el enlace de tu sitio o página web abierta que deseas auditar e inspeccionar.</p>
           </div>
           <div class="step-arrow" aria-hidden="true"><i class="ri-arrow-right-s-line"></i></div>
 
           <div class="step-card">
             <div class="step-badge">02</div>
-            <div class="step-icon"><i class="ri-cpu-line"></i></div>
-            <h4 class="step-title">Analiza con 1-Clic</h4>
-            <p class="step-desc">La IA detecta imágenes en alta calidad, videos y formatos ocultos.</p>
+            <div class="step-icon"><i class="ri-cpu-line" aria-hidden="true"></i></div>
+            <h2 class="step-title">Analiza Metadatos e IA</h2>
+            <p class="step-desc">Detecta resoluciones, textos <code>alt</code>, formatos AVIF/WebP/HLS, paletas HEX y texto OCR.</p>
           </div>
           <div class="step-arrow" aria-hidden="true"><i class="ri-arrow-right-s-line"></i></div>
 
           <div class="step-card">
             <div class="step-badge">03</div>
-            <div class="step-icon"><i class="ri-folder-download-line"></i></div>
-            <h4 class="step-title">Descarga o Exporta</h4>
-            <p class="step-desc">Guarda directo en tu dispositivo en paquete ZIP o catálogo PDF.</p>
-          </div>
-        </div>
-
-        <!-- ANIMATED FLOATING SHOWCASE CARDS -->
-        <div class="interactive-showcase-wrapper">
-          <!-- Card 1: Live Image Editor Showcase -->
-          <div class="floating-showcase-card edit-card-float">
-            <div class="showcase-card-header">
-              <span class="showcase-tag cyan"><i class="ri-magic-line"></i> Edición Canvas en Vivo</span>
-              <span class="live-dot-pulse"></span>
-            </div>
-            <div class="showcase-editor-preview">
-              <div class="editor-canvas-mock">
-                <i class="ri-image-edit-line editor-mock-icon"></i>
-                <span class="filter-pill-active">Filtro: Ciberpunk Neón</span>
-              </div>
-            </div>
-            <div class="showcase-swatches-row">
-              <span class="swatch-lbl">Paleta HEX:</span>
-              <div class="swatch-dots">
-                <span class="swatch-dot" style="background: #6366f1; box-shadow: 0 0 10px #6366f1;"></span>
-                <span class="swatch-dot" style="background: #06b6d4; box-shadow: 0 0 10px #06b6d4;"></span>
-                <span class="swatch-dot" style="background: #a855f7; box-shadow: 0 0 10px #a855f7;"></span>
-                <span class="swatch-dot" style="background: #10b981; box-shadow: 0 0 10px #10b981;"></span>
-                <span class="swatch-dot" style="background: #f43f5e; box-shadow: 0 0 10px #f43f5e;"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: Live Exporting & Downloading Showcase -->
-          <div class="floating-showcase-card export-card-float">
-            <div class="showcase-card-header">
-              <span class="showcase-tag indigo"><i class="ri-file-zip-line"></i> Compresión ZIP &amp; PDF</span>
-              <span class="download-badge-status"><i class="ri-loader-4-line spin"></i> Comprimiendo</span>
-            </div>
-            <div class="showcase-export-details">
-              <div class="export-file-info">
-                <i class="ri-folder-zip-line export-zip-icon"></i>
-                <div>
-                  <div class="export-filename">MediaScraper_Paquete_4K.zip</div>
-                  <div class="export-filesize">38 Imágenes HD • 4 Videos MP4</div>
-                </div>
-              </div>
-              <div class="showcase-progress-track">
-                <div class="showcase-progress-fill"></div>
-              </div>
-              <div class="export-status-footer">
-                <span class="export-dest-path"><i class="ri-download-cloud-2-line"></i> Descargas/MediaScraper_4K.zip</span>
-                <span class="export-percent">94%</span>
-              </div>
-            </div>
+            <div class="step-icon"><i class="ri-folder-download-line" aria-hidden="true"></i></div>
+            <h2 class="step-title">Documenta o Exporta</h2>
+            <p class="step-desc">Genera un catálogo ejecutivo en PDF para reportes de QA o descarga activos autorizados en ZIP.</p>
           </div>
         </div>
 
         <!-- Metrics Grid -->
-        <div class="metrics-row" style="margin-top: 36px;">
+        <div class="metrics-row" style="margin-top: 28px;">
           <div class="metric-box">
             <span class="metric-number">100%</span>
-            <span class="metric-caption">Privado &amp; Seguro</span>
+            <span class="metric-caption">IA y OCR en tu Navegador</span>
           </div>
           <div class="metric-box">
-            <span class="metric-number">4K</span>
-            <span class="metric-caption">Soporte Ultra HD</span>
+            <span class="metric-number">0 Logs</span>
+            <span class="metric-caption">Sin Almacenamiento en Disco</span>
           </div>
           <div class="metric-box">
-            <span class="metric-number">0.1s</span>
-            <span class="metric-caption">Velocidad de Proxy</span>
+            <span class="metric-number">8+</span>
+            <span class="metric-caption">Formatos Web Auditados</span>
           </div>
         </div>
       </section>
 
       <!-- SCRAPING TOOL SECTION -->
-      <section id="toolSection" class="tool-section">
+      <section id="toolSection" class="tool-section" aria-labelledby="toolHeading">
         <div class="tool-header">
-          <h2 class="tool-title">Extraer Multimedia</h2>
-          <p class="tool-subtitle">Ingresa la URL del sitio web para iniciar la búsqueda instantánea.</p>
+          <h2 id="toolHeading" class="tool-title">Inspector de Recursos Multimedia</h2>
+          <p class="tool-subtitle">Introduce una dirección web pública para inventariar imágenes, videos, resoluciones y atributos técnicos.</p>
         </div>
 
-        <div class="url-card">
-          <form id="scrapeForm" autocomplete="off">
-            <div class="url-input-container">
-              <i class="ri-global-line input-leading-icon" aria-hidden="true"></i>
-              <input
-                type="text"
-                id="urlInput"
-                class="url-input-field"
-                placeholder="https://ejemplo.com o www.sitio.com..."
-                aria-label="URL del sitio web a analizar"
-                required
-              />
-              <button type="button" id="pasteUrlBtn" class="btn-paste" title="Pegar desde el Portapapeles">
-                <i class="ri-clipboard-line"></i> Pegar
-              </button>
-              <button type="submit" id="scrapeBtn" class="btn-submit">
-                <span id="btnText"><i class="ri-search-line"></i> Extraer</span>
-                <span id="btnLoading" style="display: none;"><i class="ri-loader-4-line spin"></i> Extrayendo...</span>
-              </button>
-            </div>
+        <search>
+          <div class="url-card">
+            <form id="scrapeForm" autocomplete="off">
+              <div class="url-input-container">
+                <i class="ri-global-line input-leading-icon" aria-hidden="true"></i>
+                <input
+                  type="text"
+                  id="urlInput"
+                  class="url-input-field"
+                  placeholder="https://ejemplo.com o www.sitio.com..."
+                  aria-label="URL del sitio web a analizar"
+                  required
+                />
+                <button type="button" id="pasteUrlBtn" class="btn-paste" title="Pegar desde el Portapapeles">
+                  <i class="ri-clipboard-line" aria-hidden="true"></i> Pegar
+                </button>
+                <button type="submit" id="scrapeBtn" class="btn-submit">
+                  <span id="btnText"><i class="ri-search-line" aria-hidden="true"></i> Analizar</span>
+                  <span id="btnLoading" style="display: none;"><i class="ri-loader-4-line spin" aria-hidden="true"></i> Analizando...</span>
+                </button>
+              </div>
 
-            <!-- Deep Scraping Switch -->
-            <div class="deep-scrape-bar">
-              <label class="switch-label">
-                <input type="checkbox" id="deepScrapeToggle" class="switch-input" />
-                <span class="switch-track"></span>
-                <span class="switch-text">
-                  <strong>Activar Scraping Profundo:</strong> Explora enlaces internos en busca de recursos en máxima resolución.
-                </span>
-              </label>
-            </div>
-          </form>
+              <!-- Deep Scraping Switch -->
+              <div class="deep-scrape-bar">
+                <label class="switch-label">
+                  <input type="checkbox" id="deepScrapeToggle" class="switch-input" />
+                  <span class="switch-track"></span>
+                  <span class="switch-text">
+                    <strong>Activar Inspección Profunda:</strong> Explora enlaces internos del mismo dominio para detectar activos en subpáginas.
+                  </span>
+                </label>
+              </div>
+            </form>
 
-          <!-- Quick Links -->
-          <div class="quick-chips-row">
-            <span class="quick-label"><i class="ri-flashlight-line"></i> Ejemplos rápidos:</span>
-            <button type="button" class="chip-btn" data-url="https://andressy.dev/proyectos">andressy.dev/proyectos</button>
-            <button type="button" class="chip-btn" data-url="https://www.xataka.com">Xataka (Tech, Hardware &amp; IA)</button>
-            <button type="button" class="chip-btn" data-url="https://www.nasa.gov">NASA</button>
+            <!-- Quick Links -->
+            <div class="quick-chips-row">
+              <span class="quick-label"><i class="ri-flashlight-line" aria-hidden="true"></i> Sitios de prueba públicos:</span>
+              <button type="button" class="chip-btn" data-url="https://andressy.dev/proyectos">andressy.dev/proyectos</button>
+              <button type="button" class="chip-btn" data-url="https://www.xataka.com">Xataka (Tecnología)</button>
+              <button type="button" class="chip-btn" data-url="https://www.nasa.gov">NASA (Dominio Público)</button>
+            </div>
           </div>
-        </div>
+        </search>
 
         <!-- Banners -->
         <div id="socialWarningBanner" class="banner warning-banner" style="display: none;" role="status">
-          <i class="ri-error-warning-fill banner-icon"></i>
+          <i class="ri-error-warning-fill banner-icon" aria-hidden="true"></i>
           <div>
-            <div class="banner-title">Plataforma de Red Social Detectada</div>
+            <div class="banner-title">Plataforma de Red Social Restringida</div>
             <div class="banner-desc" id="socialWarningText">
-              Aún no tenemos soporte para redes sociales específicas (YouTube, Instagram, X/Twitter, TikTok). Por favor, intenta con un sitio web general.
+              Por respeto a las políticas de terceros y derechos de autor, MediaScraper no extrae contenido de redes sociales cerradas (YouTube, Instagram, X/Twitter, TikTok, Facebook). Prueba con un sitio web abierto.
             </div>
           </div>
         </div>
 
         <div id="errorBanner" class="banner error-banner" style="display: none;" role="alert">
-          <i class="ri-close-circle-fill banner-icon"></i>
+          <i class="ri-close-circle-fill banner-icon" aria-hidden="true"></i>
           <div>
             <div class="banner-title" id="errorTitle">Ocurrió un error</div>
-            <div class="banner-desc" id="errorDesc">No se pudo realizar la extracción en la URL especificada.</div>
+            <div class="banner-desc" id="errorDesc">No se pudo realizar la auditoría en la URL especificada.</div>
           </div>
         </div>
 
         <!-- SKELETON LOADING STATE -->
         <div id="scrapeLoadingSkeleton" class="scrape-skeleton-wrapper" style="display: none;" aria-live="polite">
           <div class="skeleton-status-pill">
-            <i class="ri-loader-4-line spin"></i>
+            <i class="ri-loader-4-line spin" aria-hidden="true"></i>
             <span id="scrapeLoadingStatusText">Conectando con el sitio y detectando recursos multimedia...</span>
           </div>
           <div class="media-grid">
@@ -273,9 +346,9 @@
         <div id="resultsSection" class="results-container" style="display: none;">
           <div class="results-header">
             <div>
-              <h3 id="scrapedTitle" class="results-title">Resultados de la Extracción</h3>
+              <h3 id="scrapedTitle" class="results-title">Resultados de la Inspección</h3>
               <a id="scrapedUrlLink" href="#" target="_blank" rel="noopener noreferrer" class="results-url">
-                https://ejemplo.com <i class="ri-external-link-line"></i>
+                https://ejemplo.com <i class="ri-external-link-line" aria-hidden="true"></i>
               </a>
             </div>
           </div>
@@ -286,22 +359,22 @@
           <!-- Tabs & Action Bar -->
           <div class="actions-bar">
             <div class="category-tabs">
-              <button class="tab-item active" data-filter="all">
+              <button type="button" class="tab-item active" data-filter="all">
                 Todos <span id="countAll" class="tab-count">0</span>
               </button>
-              <button class="tab-item" data-filter="image">
+              <button type="button" class="tab-item" data-filter="image">
                 Imágenes <span id="countImages" class="tab-count">0</span>
               </button>
-              <button class="tab-item" data-filter="video">
+              <button type="button" class="tab-item" data-filter="video">
                 Videos <span id="countVideos" class="tab-count">0</span>
               </button>
             </div>
 
             <div class="batch-actions">
-              <button id="selectAllBtn" class="btn-ghost">Seleccionar Todos</button>
-              <button id="deselectAllBtn" class="btn-ghost">Deseleccionar</button>
-              <button id="openExportModalBtn" class="btn-action-primary" disabled>
-                <i class="ri-download-2-line"></i> Descargar (<span id="selectedCountBadge">0</span>)
+              <button type="button" id="selectAllBtn" class="btn-ghost">Seleccionar Todos</button>
+              <button type="button" id="deselectAllBtn" class="btn-ghost">Deseleccionar</button>
+              <button type="button" id="openExportModalBtn" class="btn-action-primary" disabled>
+                <i class="ri-download-2-line" aria-hidden="true"></i> Exportar (<span id="selectedCountBadge">0</span>)
               </button>
             </div>
           </div>
@@ -326,87 +399,426 @@
         </div>
       </section>
 
-      <!-- FEATURES PRESENTATION SECTION -->
-      <section id="featuresSection" class="features-section">
+      <!-- EDITORIAL SECTION 1: ARQUITECTURA Y FUNCIONAMIENTO TÉCNICO -->
+      <section id="featuresSection" class="editorial-section" aria-labelledby="architectureHeading">
         <div class="section-header-center">
-          <h2 class="section-title">Capacidades Principales</h2>
-          <p class="section-subtitle">Arquitectura diseñada para un scraping profundo, rápido y privado.</p>
+          <h2 id="architectureHeading" class="section-title">Cómo Funciona MediaScraper Bajo el Capó</h2>
+          <p class="section-subtitle">Ingeniería transparente orientada a la auditoría web, el rendimiento y la privacidad del usuario.</p>
         </div>
 
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon-box"><i class="ri-radar-line"></i></div>
-            <h3 class="feature-heading">Scraping Profundo</h3>
-            <p class="feature-text">Explora subpáginas internas y galerías secundarias para capturar imágenes en calidad original.</p>
-          </div>
+        <div class="editorial-grid-2">
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-code-s-slash-line" aria-hidden="true"></i> 1. Análisis DOM y Resolución Segura</span>
+            <h3>Extracción semántica de fuentes visibles y declarativas</h3>
+            <p>
+              Cuando envías una URL pública, nuestro motor en Node.js valida la dirección mediante controles anti-SSRF (bloqueando rangos de IP privadas, loopback y protocolos inseguros) y analiza el documento HTML sin ejecutar scripts invasivos. El analizador inspecciona etiquetas <code>&lt;img&gt;</code>, atributos responsivos <code>srcset</code>, elementos <code>&lt;picture&gt;</code>, propiedades <code>background-image</code>, metadatos <code>og:image</code> / <code>twitter:image</code> y fuentes <code>&lt;video&gt;</code>.
+            </p>
+            <ul class="editorial-list">
+              <li><i class="ri-check-line" aria-hidden="true"></i> Normaliza rutas relativas a URLs absolutas válidas y deduplica enlaces repetidos.</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i> Descarta píxeles transparentes de rastreo (1×1 px y recursos menores a 16×16 px).</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i> Respeta presupuestos de tiempo y límites de tamaño para proteger al servidor origen.</li>
+            </ul>
+          </article>
 
-          <div class="feature-card">
-            <div class="feature-icon-box"><i class="ri-brain-line"></i></div>
-            <h3 class="feature-heading">Visión por IA en Navegador</h3>
-            <p class="feature-text">Clasificación de imágenes con redes neuronales y OCR ejecutados 100% en tu dispositivo bajo demanda.</p>
-          </div>
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-brain-line" aria-hidden="true"></i> 2. Inteligencia Artificial Local y OCR</span>
+            <h3>Visión por computador y lectura de texto 100% en tu dispositivo</h3>
+            <p>
+              A diferencia de servicios que envían tus imágenes a APIs remotas de pago, MediaScraper carga bajo demanda las librerías de inferencia directamente en el navegador cuando abres el panel de inspección. De esta forma, el procesamiento visual ocurre en tu propia GPU o CPU local, manteniendo latencia mínima y privacidad total.
+            </p>
+            <ul class="editorial-list">
+              <li><i class="ri-check-line" aria-hidden="true"></i> <strong>TensorFlow.js + MobileNet:</strong> clasifica objetos predominantes para facilitar el etiquetado y auditoría de texto <code>alt</code>.</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i> <strong>Tesseract.js (WebAssembly):</strong> extrae texto en español e inglés incrustado dentro de infografías, capturas o banners.</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i> <strong>Editor Canvas &amp; Paleta HEX:</strong> cuantiza los 5 colores dominantes de cada gráfico para validar guías de marca y contraste.</li>
+            </ul>
+          </article>
 
-          <div class="feature-card">
-            <div class="feature-icon-box"><i class="ri-video-line"></i></div>
-            <h3 class="feature-heading">Reproductor &amp; Extractor Audio</h3>
-            <p class="feature-text">Visor de video con control de velocidad, modo flotante (PiP) y decodificación de pista de audio real.</p>
-          </div>
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-movie-2-line" aria-hidden="true"></i> 3. Reproductor HTML5 y Flujos Adaptativos</span>
+            <h3>Inspección de video progresivo, HLS y decodificación Web Audio</h3>
+            <p>
+              Para auditorías audiovisuales, el visor integrado soporta tanto archivos progresivos (MP4, WebM) mediante peticiones parciales <code>HTTP 206 Range Requests</code> como listas adaptativas HLS (<code>.m3u8</code>) cargadas con <code>hls.js</code> bajo demanda. Además, la Web Audio API permite decodificar la pista sonora a formato WAV PCM de 16 bits sin depender de conversión en servidor.
+            </p>
+            <ul class="editorial-list">
+              <li><i class="ri-check-line" aria-hidden="true"></i> Control de velocidad (0.5x a 2.0x), modo ventana flotante (Picture-in-Picture) y atajos de teclado.</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i> Verificación de dimensiones reales del flujo de video directamente desde los metadatos del navegador.</li>
+            </ul>
+          </article>
 
-          <div class="feature-card">
-            <div class="feature-icon-box"><i class="ri-magic-line"></i></div>
-            <h3 class="feature-heading">Editor Canvas &amp; Colores HEX</h3>
-            <p class="feature-text">Aplica filtros de imagen, rota gráficos y extrae la paleta de 5 colores predominantes copiables.</p>
-          </div>
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-file-list-3-line" aria-hidden="true"></i> 4. Documentación Ejecutiva en PDF y ZIP</span>
+            <h3>Entregables listos para equipos de QA, SEO y diseño</h3>
+            <p>
+              Cada sesión de auditoría puede consolidarse en un catálogo visual PDF con grilla 2×2 por página —incluyendo dimensiones en píxeles, formato, etiquetas y URL de origen— o empaquetarse en un archivo ZIP mediante compresión en streaming en memoria sin persistencia en disco en el servidor.
+            </p>
+            <ul class="editorial-list">
+              <li><i class="ri-check-line" aria-hidden="true"></i> Historial de auditorías almacenado únicamente en el <code>localStorage</code> de tu navegador.</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i> Compatible con instalación PWA para acceso rápido en escritorio y dispositivos móviles.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-          <div class="feature-card">
-            <div class="feature-icon-box"><i class="ri-file-zip-line"></i></div>
-            <h3 class="feature-heading">Exportación ZIP &amp; PDF</h3>
-            <p class="feature-text">Genera archivos comprimidos en streaming real o catálogos ejecutivos en formato PDF con metadatos.</p>
-          </div>
+      <!-- EDITORIAL SECTION 2: TABLA COMPARATIVA DE FORMATOS WEB -->
+      <section class="editorial-section" aria-labelledby="formatsTableHeading">
+        <div class="section-header-center">
+          <h2 id="formatsTableHeading" class="section-title">Referencia Técnica de Formatos Multimedia Web (2026)</h2>
+          <p class="section-subtitle">Compara compresión, soporte de navegador e impacto directo en Core Web Vitals (LCP y CLS) al auditar tu sitio.</p>
+        </div>
 
-          <div class="feature-card">
-            <div class="feature-icon-box"><i class="ri-smartphone-line"></i></div>
-            <h3 class="feature-heading">Aplicación PWA Nativa</h3>
-            <p class="feature-text">Instala la plataforma de forma nativa en tu sistema operativo móvil o escritorio con 1 solo clic.</p>
+        <div class="table-scroll-wrapper">
+          <table class="spec-table">
+            <caption>Comparativa técnica de formatos de imagen y video más frecuentes en auditorías web modernas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Formato</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Eficiencia de Peso</th>
+                <th scope="col">Transparencia / Animación</th>
+                <th scope="col">Uso Recomendado en Web</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AVIF</td>
+                <td>Imagen raster</td>
+                <td>Muy alta (hasta 50% menos que JPEG)</td>
+                <td>Sí / Sí (secuencias cortas)</td>
+                <td>Fotografías hero (LCP), catálogos e-commerce de alta densidad visual con respaldo WebP en <code>&lt;picture&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td>WebP</td>
+                <td>Imagen raster</td>
+                <td>Alta (25–35% menos que PNG/JPEG)</td>
+                <td>Sí / Sí</td>
+                <td>Estándar universal para blogs, miniaturas e ilustraciones con equilibrio ideal entre compresión y compatibilidad.</td>
+              </tr>
+              <tr>
+                <td>SVG</td>
+                <td>Vectorial XML</td>
+                <td>Óptima en gráficos planos</td>
+                <td>Sí / Animable por CSS/JS</td>
+                <td>Logotipos, iconos de interfaz y diagramas técnicos que deben verse nítidos en cualquier densidad de pantalla.</td>
+              </tr>
+              <tr>
+                <td>PNG</td>
+                <td>Imagen sin pérdida</td>
+                <td>Media a baja en fotos</td>
+                <td>Sí (canal alfa completo) / No</td>
+                <td>Capturas de interfaz con texto fino o gráficos donde la compresión con pérdida genera artefactos visibles.</td>
+              </tr>
+              <tr>
+                <td>JPEG</td>
+                <td>Imagen con pérdida</td>
+                <td>Media</td>
+                <td>No / No</td>
+                <td>Formato de compatibilidad heredada para fotografías y metadatos <code>og:image</code> en redes externas antiguas.</td>
+              </tr>
+              <tr>
+                <td>MP4 (H.264 / AV1)</td>
+                <td>Video progresivo</td>
+                <td>Alta (especialmente AV1)</td>
+                <td>No / Video con audio</td>
+                <td>Clips breves, demostraciones de producto y videos embebidos con búsqueda rápida por <code>Range Requests</code>.</td>
+              </tr>
+              <tr>
+                <td>WebM (VP9 / AV1)</td>
+                <td>Video abierto</td>
+                <td>Muy alta</td>
+                <td>Sí (VP9 alfa) / Video</td>
+                <td>Alternativa ligera libre de regalías para animaciones UI en sustitución de GIFs pesados.</td>
+              </tr>
+              <tr>
+                <td>HLS (<code>.m3u8</code>)</td>
+                <td>Streaming adaptativo</td>
+                <td>Dinámica por ancho de banda</td>
+                <td>No / Multicalidad adaptativa</td>
+                <td>Videos largos que ajustan resolución (360p a 4K) automáticamente según la conexión del visitante.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EDITORIAL SECTION 3: CASOS DE USO PROFESIONALES -->
+      <section class="editorial-section" aria-labelledby="useCasesHeading">
+        <div class="section-header-center">
+          <h2 id="useCasesHeading" class="section-title">¿Quién Utiliza MediaScraper y Para Qué?</h2>
+          <p class="section-subtitle">Escenarios reales donde la inspección rápida de activos multimedia ahorra horas de trabajo técnico.</p>
+        </div>
+
+        <div class="editorial-grid-2">
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-speed-up-line" aria-hidden="true"></i> SEO Técnico y Core Web Vitals</span>
+            <h3>Detección de imágenes sobredimensionadas y metadatos incompletos</h3>
+            <p>
+              Un error frecuente en sitios de contenido es publicar fotografías de 4000 px en tarjetas de 300 px o servir archivos PNG de varios megabytes donde bastaría un WebP o AVIF de 60 KB. Con el inventario de MediaScraper puedes ordenar los recursos de mayor a menor resolución, localizar archivos heredados y verificar si las etiquetas <code>og:image</code> y <code>alt</code> están correctamente declaradas.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-palette-line" aria-hidden="true"></i> Diseño UI/UX y Sistemas de Marca</span>
+            <h3>Auditoría cromática HEX y consistencia visual entre páginas</h3>
+            <p>
+              Al rediseñar una web o documentar un sistema de diseño existente, el editor Canvas integrado permite abrir cualquier recurso gráfico del sitio y extraer sus 5 tonos hexadecimales predominantes con un clic. Esto facilita comprobar coherencia de marca, preparar guías de estilo y validar relaciones de contraste WCAG antes de publicar.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-eye-line" aria-hidden="true"></i> Accesibilidad Web (WCAG 2.2)</span>
+            <h3>Revisión de textos alternativos y texto incrustado en imágenes</h3>
+            <p>
+              Incrustar texto informativo importante dentro de banners JPG sin su equivalente en HTML bloquea a usuarios de lectores de pantalla y reduce la indexación en buscadores. El panel lateral muestra el atributo <code>alt</code> exacto de cada imagen y ofrece OCR local con Tesseract.js para extraer y migrar texto atrapado en gráficos hacia HTML semántico.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <span class="editorial-kicker"><i class="ri-bug-line" aria-hidden="true"></i> Desarrollo Frontend y Control de Calidad (QA)</span>
+            <h3>Verificación de migraciones, CDN y reportes documentados</h3>
+            <p>
+              Tras migrar un CMS o cambiar de proveedor de CDN, es habitual que queden rutas rotas, imágenes duplicadas o posters de video sin optimizar. La exportación en catálogo PDF genera un registro visual paginado con la URL exacta y las dimensiones de cada activo, listo para adjuntar a tickets de Jira, GitHub o informes de cliente.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDITORIAL SECTION 4: GUÍAS TÉCNICAS DESTACADAS -->
+      <section class="editorial-section" aria-labelledby="guidesPreviewHeading">
+        <div class="section-header-center">
+          <h2 id="guidesPreviewHeading" class="section-title">Centro de Guías Técnicas de Ingeniería Multimedia</h2>
+          <p class="section-subtitle">Artículos originales y profundos sobre optimización web, streaming, IA en navegador, color y scraping responsable.</p>
+        </div>
+
+        <div class="editorial-grid-3">
+          <a href="/guias/optimizacion-imagenes-web-avif-webp" class="guide-card">
+            <div class="guide-meta-row">
+              <span class="guide-category-pill">Rendimiento &amp; CWV</span>
+              <span>8 min de lectura</span>
+            </div>
+            <h3 class="guide-card-title">Optimización de imágenes web en 2026: AVIF, WebP, SVG y LCP</h3>
+            <p class="guide-card-excerpt">Cómo elegir el formato exacto para cada caso, estructurar etiquetas <code>&lt;picture&gt;</code> y evitar saltos de diseño (CLS) sin sacrificar nitidez.</p>
+            <span class="guide-read-link">Leer guía completa <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="/guias/auditoria-multimedia-seo-accesibilidad" class="guide-card">
+            <div class="guide-meta-row">
+              <span class="guide-category-pill">SEO &amp; Accesibilidad</span>
+              <span>7 min de lectura</span>
+            </div>
+            <h3 class="guide-card-title">Auditoría multimedia SEO: texto alt, srcset y Open Graph</h3>
+            <p class="guide-card-excerpt">Metodología paso a paso para auditar nombres de archivo, atributos <code>alt</code>, <code>fetchpriority</code> y tarjetas sociales para mejorar la visibilidad orgánica.</p>
+            <span class="guide-read-link">Leer guía completa <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="/guias/streaming-hls-m3u8-mp4-video-web" class="guide-card">
+            <div class="guide-meta-row">
+              <span class="guide-category-pill">Video &amp; Streaming</span>
+              <span>8 min de lectura</span>
+            </div>
+            <h3 class="guide-card-title">Video en la web: HLS (.m3u8), MP4 progresivo y HTTP 206</h3>
+            <p class="guide-card-excerpt">Entiende cómo funcionan los manifiestos adaptativos, las peticiones parciales por rangos de bytes y la decodificación de pistas con Web Audio API.</p>
+            <span class="guide-read-link">Leer guía completa <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="/guias/ia-en-el-navegador-tensorflow-ocr" class="guide-card">
+            <div class="guide-meta-row">
+              <span class="guide-category-pill">IA Local &amp; Privacidad</span>
+              <span>7 min de lectura</span>
+            </div>
+            <h3 class="guide-card-title">IA local en el navegador: TensorFlow.js MobileNet y Tesseract OCR</h3>
+            <p class="guide-card-excerpt">Arquitectura de carga diferida, WebGL y WebAssembly para clasificar imágenes y extraer texto sin enviar archivos sensibles a servidores externos.</p>
+            <span class="guide-read-link">Leer guía completa <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="/guias/teoria-del-color-paletas-hex-diseno-ui" class="guide-card">
+            <div class="guide-meta-row">
+              <span class="guide-category-pill">Diseño UI/UX</span>
+              <span>7 min de lectura</span>
+            </div>
+            <h3 class="guide-card-title">Paletas HEX y contraste WCAG 2.2 en auditorías de diseño</h3>
+            <p class="guide-card-excerpt">Aprende cómo se muestrean colores dominantes en Canvas 2D y cómo aplicar proporciones de contraste 4.5:1 y tokens cromáticos en modo claro y oscuro.</p>
+            <span class="guide-read-link">Leer guía completa <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="/guias/scraping-etico-robots-txt-derechos-autor" class="guide-card">
+            <div class="guide-meta-row">
+              <span class="guide-category-pill">Ética &amp; Cumplimiento</span>
+              <span>8 min de lectura</span>
+            </div>
+            <h3 class="guide-card-title">Web scraping responsable, robots.txt y propiedad intelectual</h3>
+            <p class="guide-card-excerpt">Marco técnico y legal para realizar inspecciones web éticas: control de tasas, respeto a licencias, prevención SSRF y límites de acceso público.</p>
+            <span class="guide-read-link">Leer guía completa <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+          </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 28px;">
+          <a href="/guias" class="btn-secondary-lg">
+            <i class="ri-compass-3-line" aria-hidden="true"></i> Explorar Todas las Guías Técnicas
+          </a>
+        </div>
+      </section>
+
+      <!-- EDITORIAL SECTION 5: PREGUNTAS FRECUENTES (FAQ ACCESIBLE CON <details>) -->
+      <section id="faqSection" class="editorial-section" aria-labelledby="faqHeading">
+        <div class="section-header-center">
+          <h2 id="faqHeading" class="section-title">Preguntas Frecuentes sobre MediaScraper</h2>
+          <p class="section-subtitle">Respuestas claras sobre privacidad, capacidades técnicas, límites de seguridad y uso legal.</p>
+        </div>
+
+        <div class="faq-accordion">
+          <details open>
+            <summary>¿Qué tipo de recursos multimedia detecta MediaScraper en una auditoría web?</summary>
+            <div class="faq-answer">
+              <p>MediaScraper analiza el código HTML público devuelto por una URL para inventariar imágenes referenciadas en etiquetas <code>&lt;img&gt;</code>, atributos de carga diferida (<code>data-src</code>, <code>srcset</code>), contenedores <code>&lt;picture&gt;</code>, propiedades CSS <code>background-image</code> y metadatos sociales (<code>og:image</code>, <code>twitter:image</code>). En el apartado audiovisual detecta etiquetas <code>&lt;video&gt;</code>, <code>&lt;source&gt;</code>, metadatos <code>og:video</code> y flujos compatibles como MP4, WebM y HLS (<code>.m3u8</code>).</p>
+              <p>Además, descarta de forma automática píxeles de seguimiento invisibles (1×1 px, <code>spacer.gif</code> o recursos explícitamente menores a 16×16 píxeles) para entregar un inventario limpio.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿La clasificación con IA visual y el escaneo OCR envían mis imágenes a terceros?</summary>
+            <div class="faq-answer">
+              <p>No. Tanto la red neuronal <strong>MobileNet</strong> ejecutada con <strong>TensorFlow.js</strong> como el motor de reconocimiento óptico de caracteres <strong>Tesseract.js</strong> se descargan bajo demanda y se ejecutan localmente dentro de tu navegador. Ninguna imagen ni texto extraído se almacena en bases de datos propias ni se envía a APIs externas de entrenamiento.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Por qué están bloqueadas redes sociales como YouTube, Instagram, X, TikTok o Facebook?</summary>
+            <div class="faq-answer">
+              <p>MediaScraper es una herramienta de auditoría, QA y documentación para páginas web abiertas. Las redes sociales cerradas imponen condiciones de uso restrictivas, autenticación obligatoria y sistemas de protección sobre el contenido de terceros creadores; por ello bloqueamos explícitamente estos dominios a nivel de servidor para promover un uso ético y transparente.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Qué medidas de seguridad implementa la plataforma frente a enlaces maliciosos o redes internas?</summary>
+            <div class="faq-answer">
+              <p>Todas las peticiones pasan por una capa de validación anti-SSRF que acepta únicamente protocolos <code>http://</code> y <code>https://</code> en puertos estándar, verifica la resolución DNS para rechazar direcciones IP privadas o de metadatos en la nube (como <code>127.0.0.1</code>, <code>10.0.0.0/8</code> o <code>169.254.169.254</code>) y aplica límites de tasa (<em>rate limiting</em>) por IP para evitar abusos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Por qué algunos sitios devuelven pocos resultados o un error 403 al analizarlos?</summary>
+            <div class="faq-answer">
+              <p>Existen dos motivos técnicos habituales: primero, sitios que utilizan firewalls de aplicaciones web (WAF) que bloquean clientes HTTP automatizados con un código <code>403 Forbidden</code>; segundo, aplicaciones de página única (SPA) que cargan sus imágenes únicamente tras ejecutar JavaScript pesado o iniciar sesión. En sitios públicos con subpáginas enlazadas en HTML, activar el modo de <strong>Inspección Profunda</strong> ayuda a descubrir más activos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿En qué formato se descargan los reportes PDF y las pistas de audio extraídas?</summary>
+            <div class="faq-answer">
+              <p>El catálogo PDF se genera directamente en el navegador con una distribución de 4 elementos por hoja (grilla 2×2) que incluye miniatura, formato, resolución en píxeles, etiquetas y URL original. En cuanto a la extracción de audio desde videos compatibles, la Web Audio API decodifica el flujo localmente a un archivo <strong>WAV PCM de 16 bits</strong> sin depender de servidores externos.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿Qué debo tener en cuenta sobre derechos de autor y uso legal de los activos inspeccionados?</summary>
+            <div class="faq-answer">
+              <p>Inspeccionar una página con fines de auditoría técnica o accesibilidad no otorga licencia comercial sobre las imágenes o videos encontrados. Antes de reutilizar o redistribuir cualquier recurso, verifica que seas el titular de los derechos, tengas permiso escrito o que el contenido esté publicado bajo una licencia abierta compatible. Consulta nuestros <a href="/terminos">Términos y Condiciones de Uso</a> y la guía de <a href="/guias/scraping-etico-robots-txt-derechos-autor">web scraping responsable</a>.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>¿MediaScraper guarda un historial en sus servidores de las URLs que consulto?</summary>
+            <div class="faq-answer">
+              <p>No mantenemos cuentas de usuario ni bases de datos de consultas. El botón de «Historial Reciente» en la barra superior utiliza exclusivamente el almacenamiento local (<code>localStorage</code>) de tu propio navegador, y puedes borrarlo por completo en cualquier momento con un solo clic. Más detalles en nuestra <a href="/privacidad">Política de Privacidad</a>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- EDITORIAL SECTION 6: COMPROMISO ÉTICO Y CUMPLIMIENTO -->
+      <section class="editorial-section" aria-labelledby="ethicsHeading">
+        <div class="ethics-callout">
+          <h2 id="ethicsHeading" style="font-size: 1.2rem; display: flex; align-items: center; gap: 8px; color: var(--text-primary);">
+            <i class="ri-scales-3-line" style="color: var(--accent-cyan);" aria-hidden="true"></i>
+            Compromiso de Uso Ético, Privacidad y Propiedad Intelectual
+          </h2>
+          <p>
+            MediaScraper está concebido como una herramienta profesional de auditoría multimedia, control de calidad frontend, accesibilidad y educación técnica. No promovemos la elusión de muros de pago, la extracción de redes sociales privadas ni la descarga no autorizada de material protegido por derechos de autor. Si eres propietario de un sitio web o titular de derechos y deseas reportar un uso indebido o enviar una solicitud DMCA, ponemos a tu disposición un canal directo de respuesta.
+          </p>
+          <div class="ethics-links">
+            <a href="/terminos">Leer Términos de Uso →</a>
+            <a href="/privacidad">Política de Privacidad y Cookies →</a>
+            <a href="/contacto">Contacto y Reportes DMCA →</a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="footer-left">
-        <img src="assets/logo.svg" alt="MediaScraper" style="width: 20px; height: 20px;" />
-        <span><strong>MediaScraper</strong> — Extracción Multimedia Privada &amp; Segura</span>
+    <!-- Multi-Column Footer -->
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand" aria-label="MediaScraper Inicio">
+            <div class="brand-logo-wrapper">
+              <img src="assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" />
+            </div>
+            <span class="brand-title">MediaScraper</span>
+          </a>
+          <p>
+            Plataforma web y centro de documentación técnica para auditar activos multimedia, optimizar Core Web Vitals, analizar paletas HEX y ejecutar visión artificial y OCR localmente en tu navegador.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías Técnicas</a></li>
+            <li><a href="/#faqSection">Preguntas Frecuentes</a></li>
+            <li><a href="/acerca">Acerca del Proyecto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Guías Populares</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/optimizacion-imagenes-web-avif-webp">Formatos AVIF y WebP</a></li>
+            <li><a href="/guias/auditoria-multimedia-seo-accesibilidad">Auditoría SEO y Alt</a></li>
+            <li><a href="/guias/streaming-hls-m3u8-mp4-video-web">Video HLS y MP4</a></li>
+            <li><a href="/guias/scraping-etico-robots-txt-derechos-autor">Scraping Ético y Legal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal y Confianza</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-right">
-        © 2026 MediaScraper
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper — Desarrollado por Andrés SY (<a href="https://andressy.dev" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); text-decoration: none;">andressy.dev</a>). Todos los derechos reservados.</span>
+        <span>Procesamiento IA local · Sin almacenamiento de archivos de terceros</span>
       </div>
     </footer>
 
     <!-- Side Drawer -->
     <aside id="sideDrawer" class="side-drawer" role="dialog" aria-modal="true" aria-label="Inspección del Archivo">
       <div class="drawer-header">
-        <h3 class="drawer-title"><i class="ri-information-line"></i> Inspección del Archivo</h3>
-        <button id="closeDrawerBtn" class="icon-btn-close" aria-label="Cerrar panel de inspección"><i class="ri-close-line"></i></button>
+        <h3 class="drawer-title"><i class="ri-information-line" aria-hidden="true"></i> Inspección del Archivo</h3>
+        <button id="closeDrawerBtn" type="button" class="icon-btn-close" aria-label="Cerrar panel de inspección"><i class="ri-close-line" aria-hidden="true"></i></button>
       </div>
       <div class="drawer-content">
         <div id="drawerMediaContainer" class="drawer-media-box"></div>
 
         <div class="drawer-actions-row">
-          <button id="openFullscreenBtn" class="btn-ghost" style="flex: 1; justify-content: center;">
-            <i class="ri-fullscreen-line"></i> Pantalla Completa
+          <button id="openFullscreenBtn" type="button" class="btn-ghost" style="flex: 1; justify-content: center;">
+            <i class="ri-fullscreen-line" aria-hidden="true"></i> Pantalla Completa
           </button>
-          <button id="openEditorBtn" class="btn-ghost" style="flex: 1; justify-content: center; color: var(--accent-cyan);">
-            <i class="ri-magic-line"></i> Editar Imagen
+          <button id="openEditorBtn" type="button" class="btn-ghost" style="flex: 1; justify-content: center; color: var(--accent-cyan);">
+            <i class="ri-magic-line" aria-hidden="true"></i> Editar Imagen
           </button>
         </div>
 
         <div class="metadata-card">
           <div class="meta-row vertical">
-            <span class="meta-lbl"><i class="ri-brain-line"></i> Etiqueta con IA:</span>
+            <span class="meta-lbl"><i class="ri-brain-line" aria-hidden="true"></i> Etiqueta con IA:</span>
             <div id="drawerAiTagsContainer" class="meta-val" style="display: flex; flex-wrap: wrap; width: 100%; font-size: 0.8rem; margin-top: 4px;">
-              <span class="ai-badge"><i class="ri-loader-4-line spin"></i> Escaneando objeto visual...</span>
+              <span class="ai-badge"><i class="ri-loader-4-line spin" aria-hidden="true"></i> Escaneando objeto visual...</span>
             </div>
           </div>
 
@@ -434,8 +846,8 @@
             <span class="meta-lbl">URL de Origen:</span>
             <div class="copy-box">
               <input type="text" id="drawerUrlInput" readonly class="copy-input" aria-label="URL de origen" />
-              <button id="copyUrlBtn" class="icon-btn" title="Copiar URL" aria-label="Copiar URL">
-                <i class="ri-file-copy-line"></i>
+              <button id="copyUrlBtn" type="button" class="icon-btn" title="Copiar URL" aria-label="Copiar URL">
+                <i class="ri-file-copy-line" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -443,14 +855,14 @@
 
         <!-- Google Lens OCR Section -->
         <div id="drawerOcrSection" class="drawer-ocr-section" style="display: none;">
-          <button id="runOcrBtn" class="btn-ghost full-width ocr-trigger-btn">
-            <i class="ri-sparkling-fill"></i> Escanear Texto en la Imagen
+          <button id="runOcrBtn" type="button" class="btn-ghost full-width ocr-trigger-btn">
+            <i class="ri-sparkling-fill" aria-hidden="true"></i> Escanear Texto en la Imagen
           </button>
           <div id="ocrResultBox" class="ocr-result-box" style="display: none;">
             <div class="ocr-box-header">
-              <span class="ocr-box-title"><i class="ri-file-text-line"></i> Texto Extraído (OCR):</span>
-              <button id="copyOcrTextBtn" class="icon-btn-sm" title="Copiar Texto" aria-label="Copiar texto extraído">
-                <i class="ri-file-copy-line"></i>
+              <span class="ocr-box-title"><i class="ri-file-text-line" aria-hidden="true"></i> Texto Extraído (OCR):</span>
+              <button id="copyOcrTextBtn" type="button" class="icon-btn-sm" title="Copiar Texto" aria-label="Copiar texto extraído">
+                <i class="ri-file-copy-line" aria-hidden="true"></i>
               </button>
             </div>
             <textarea id="ocrTextarea" class="ocr-textarea" readonly placeholder="El texto detectado aparecerá aquí..."></textarea>
@@ -459,7 +871,7 @@
 
         <div style="margin-top: auto;">
           <a id="drawerDownloadLink" href="#" class="btn-submit full-width" download>
-            <i class="ri-download-2-line"></i> Descargar este Archivo
+            <i class="ri-download-2-line" aria-hidden="true"></i> Descargar este Archivo
           </a>
         </div>
       </div>
@@ -471,20 +883,20 @@
     <div id="imageEditorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Editor de Imagen">
       <div class="modal-card" style="max-width: 680px;">
         <div class="modal-header">
-          <h3 class="modal-title"><i class="ri-magic-line"></i> Editor de Imagen</h3>
-          <button id="closeEditorBtn" class="icon-btn-close" aria-label="Cerrar editor de imagen"><i class="ri-close-line"></i></button>
+          <h3 class="modal-title"><i class="ri-magic-line" aria-hidden="true"></i> Editor de Imagen</h3>
+          <button id="closeEditorBtn" type="button" class="icon-btn-close" aria-label="Cerrar editor de imagen"><i class="ri-close-line" aria-hidden="true"></i></button>
         </div>
         <div>
           <div class="editor-viewport">
             <div id="editorLoadingState" class="editor-loading-state" style="display: none;">
-              <i class="ri-loader-4-line spin"></i> Cargando imagen en alta resolución...
+              <i class="ri-loader-4-line spin" aria-hidden="true"></i> Cargando imagen en alta resolución...
             </div>
             <canvas id="editorCanvas"></canvas>
           </div>
 
           <div style="margin-bottom: 14px;">
             <label style="font-size: 0.8rem; font-weight: 700; color: var(--accent-cyan); display: block; margin-bottom: 6px;">
-              <i class="ri-palette-line"></i> Paleta HEX Predominante:
+              <i class="ri-palette-line" aria-hidden="true"></i> Paleta HEX Predominante:
             </label>
             <div id="hexPaletteContainer" class="color-palette-wrapper"></div>
           </div>
@@ -492,24 +904,24 @@
           <div style="margin-bottom: 14px;">
             <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Filtros:</label>
             <div class="filter-chips-wrapper">
-              <button class="filter-chip active" data-filter="none">Normal</button>
-              <button class="filter-chip" data-filter="grayscale">Escala de Grises</button>
-              <button class="filter-chip" data-filter="sepia">Sepia</button>
-              <button class="filter-chip" data-filter="contrast">Alto Contraste</button>
-              <button class="filter-chip" data-filter="cyberpunk">Neón / Ciberpunk</button>
-              <button class="filter-chip" data-filter="vintage">Vintage</button>
-              <button class="filter-chip" data-filter="invert">Invertir</button>
+              <button type="button" class="filter-chip active" data-filter="none">Normal</button>
+              <button type="button" class="filter-chip" data-filter="grayscale">Escala de Grises</button>
+              <button type="button" class="filter-chip" data-filter="sepia">Sepia</button>
+              <button type="button" class="filter-chip" data-filter="contrast">Alto Contraste</button>
+              <button type="button" class="filter-chip" data-filter="cyberpunk">Neón / Ciberpunk</button>
+              <button type="button" class="filter-chip" data-filter="vintage">Vintage</button>
+              <button type="button" class="filter-chip" data-filter="invert">Invertir</button>
             </div>
           </div>
 
           <div class="editor-actions-footer">
             <div style="display: flex; gap: 8px;">
-              <button id="rotateImgBtn" class="btn-ghost"><i class="ri-rotate-right-line"></i> Rotar 90°</button>
-              <button id="resetEditorBtn" class="btn-ghost"><i class="ri-refresh-line"></i> Restablecer</button>
+              <button type="button" id="rotateImgBtn" class="btn-ghost"><i class="ri-rotate-right-line" aria-hidden="true"></i> Rotar 90°</button>
+              <button type="button" id="resetEditorBtn" class="btn-ghost"><i class="ri-refresh-line" aria-hidden="true"></i> Restablecer</button>
             </div>
             <div style="display: flex; gap: 8px;">
-              <button id="downloadPngBtn" class="btn-submit"><i class="ri-file-download-line"></i> PNG</button>
-              <button id="downloadJpgBtn" class="btn-action-primary"><i class="ri-file-download-line"></i> JPG</button>
+              <button type="button" id="downloadPngBtn" class="btn-submit"><i class="ri-file-download-line" aria-hidden="true"></i> PNG</button>
+              <button type="button" id="downloadJpgBtn" class="btn-action-primary"><i class="ri-file-download-line" aria-hidden="true"></i> JPG</button>
             </div>
           </div>
         </div>
@@ -521,25 +933,25 @@
       <div class="fullscreen-toolbar">
         <span id="fsFilename" class="fs-filename">Media HD</span>
         <div class="fullscreen-controls">
-          <button id="fullscreenLensBtn" class="fs-btn lens-btn" title="Escanear Texto con Google Lens OCR" aria-label="Escanear Texto OCR" style="display: none;"><i class="ri-sparkling-fill"></i></button>
-          <button id="zoomInBtn" class="fs-btn" title="Zoom In" aria-label="Acercar"><i class="ri-zoom-in-line"></i></button>
-          <button id="zoomOutBtn" class="fs-btn" title="Zoom Out" aria-label="Alejar"><i class="ri-zoom-out-line"></i></button>
-          <button id="zoomResetBtn" class="fs-btn" title="Reset Zoom" aria-label="Restablecer Zoom"><i class="ri-aspect-ratio-line"></i></button>
-          <button id="toggleNativeFSBtn" class="fs-btn" title="Pantalla Completa Nativa" aria-label="Pantalla Completa"><i class="ri-fullscreen-line"></i></button>
-          <button id="closeFullscreenBtn" class="fs-btn close" title="Cerrar (Esc)" aria-label="Cerrar Visor"><i class="ri-close-line"></i></button>
+          <button type="button" id="fullscreenLensBtn" class="fs-btn lens-btn" title="Escanear Texto con OCR" aria-label="Escanear Texto OCR" style="display: none;"><i class="ri-sparkling-fill" aria-hidden="true"></i></button>
+          <button type="button" id="zoomInBtn" class="fs-btn" title="Zoom In" aria-label="Acercar"><i class="ri-zoom-in-line" aria-hidden="true"></i></button>
+          <button type="button" id="zoomOutBtn" class="fs-btn" title="Zoom Out" aria-label="Alejar"><i class="ri-zoom-out-line" aria-hidden="true"></i></button>
+          <button type="button" id="zoomResetBtn" class="fs-btn" title="Reset Zoom" aria-label="Restablecer Zoom"><i class="ri-aspect-ratio-line" aria-hidden="true"></i></button>
+          <button type="button" id="toggleNativeFSBtn" class="fs-btn" title="Pantalla Completa Nativa" aria-label="Pantalla Completa"><i class="ri-fullscreen-line" aria-hidden="true"></i></button>
+          <button type="button" id="closeFullscreenBtn" class="fs-btn close" title="Cerrar (Esc)" aria-label="Cerrar Visor"><i class="ri-close-line" aria-hidden="true"></i></button>
         </div>
       </div>
 
       <div id="fullscreenViewport" class="fullscreen-viewport">
         <div id="fullscreenMediaContainer" class="fullscreen-media-container"></div>
 
-        <!-- Fullscreen Google Lens OCR Floating Panel -->
+        <!-- Fullscreen OCR Floating Panel -->
         <div id="fullscreenLensPanel" class="fullscreen-lens-panel">
           <div class="lens-panel-header">
-            <span class="lens-panel-title"><i class="ri-sparkling-fill"></i> Google Lens OCR</span>
+            <span class="lens-panel-title"><i class="ri-sparkling-fill" aria-hidden="true"></i> Escáner OCR Local</span>
             <div style="display: flex; gap: 6px;">
-              <button id="copyFullscreenLensBtn" class="lens-btn-action" title="Copiar Texto"><i class="ri-file-copy-line"></i> Copiar</button>
-              <button id="closeLensPanelBtn" class="lens-btn-action close" title="Cerrar Panel" aria-label="Cerrar panel OCR"><i class="ri-close-line"></i></button>
+              <button type="button" id="copyFullscreenLensBtn" class="lens-btn-action" title="Copiar Texto"><i class="ri-file-copy-line" aria-hidden="true"></i> Copiar</button>
+              <button type="button" id="closeLensPanelBtn" class="lens-btn-action close" title="Cerrar Panel" aria-label="Cerrar panel OCR"><i class="ri-close-line" aria-hidden="true"></i></button>
             </div>
           </div>
           <div id="lensStatusText" class="lens-status-text" style="display: none;"></div>
@@ -549,22 +961,22 @@
     </div>
 
     <!-- Download Modal -->
-    <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Descargar Archivos Seleccionados">
+    <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Exportar Archivos Seleccionados">
       <div class="modal-card" style="max-width: 520px;">
         <div class="modal-header">
-          <h3 class="modal-title"><i class="ri-download-cloud-fill"></i> Descargar Archivos Seleccionados</h3>
-          <button id="closeExportBtn" class="icon-btn-close" aria-label="Cerrar ventana de descarga"><i class="ri-close-line"></i></button>
+          <h3 class="modal-title"><i class="ri-download-cloud-fill" aria-hidden="true"></i> Exportar Archivos Seleccionados</h3>
+          <button type="button" id="closeExportBtn" class="icon-btn-close" aria-label="Cerrar ventana de exportación"><i class="ri-close-line" aria-hidden="true"></i></button>
         </div>
         <div>
           <p id="exportCountParagraph" style="margin-bottom: 18px; color: var(--text-secondary); font-size: 0.95rem;">
-            Has seleccionado <strong id="exportCountText" style="color: var(--accent-cyan);">0 archivos</strong> para descargar.
+            Has seleccionado <strong id="exportCountText" style="color: var(--accent-cyan);">0 archivos</strong> para exportar.
           </p>
 
           <!-- Animated Download Progress Component -->
           <div id="exportProgressBox" style="display: none; margin-bottom: 20px;">
             <div class="showcase-export-details">
               <div class="export-file-info">
-                <i class="ri-folder-zip-line export-zip-icon"></i>
+                <i class="ri-folder-zip-line export-zip-icon" aria-hidden="true"></i>
                 <div>
                   <div class="export-filename" id="modalProgressTitle">MediaScraper_Paquete.zip</div>
                   <div class="export-filesize" id="modalProgressDesc">Empaquetando y transmitiendo archivos seleccionados...</div>
@@ -574,14 +986,14 @@
                 <div class="showcase-progress-fill" id="modalProgressBar" style="width: 0%;"></div>
               </div>
               <div class="export-status-footer">
-                <span class="export-dest-path" id="modalProgressPath"><i class="ri-download-line"></i> Descarga activa</span>
+                <span class="export-dest-path" id="modalProgressPath"><i class="ri-download-line" aria-hidden="true"></i> Descarga activa</span>
                 <span class="export-percent" id="modalProgressPercent">Iniciando...</span>
               </div>
             </div>
           </div>
 
           <div id="exportStatusBanner" class="banner warning-banner" style="display: none; margin-bottom: 16px;">
-            <i class="ri-loader-4-line spin banner-icon"></i>
+            <i class="ri-loader-4-line spin banner-icon" aria-hidden="true"></i>
             <div>
               <div class="banner-title" id="exportStatusTitle">Procesando...</div>
               <div class="banner-desc" id="exportStatusDesc">Descargando los archivos en ZIP.</div>
@@ -589,11 +1001,11 @@
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
-            <button id="exportZipBtn" class="btn-submit full-width" style="justify-content: center; padding: 14px; font-size: 1rem;">
-              <i class="ri-file-zip-line"></i> Descargar Paquete ZIP Ahora
+            <button type="button" id="exportZipBtn" class="btn-submit full-width" style="justify-content: center; padding: 14px; font-size: 1rem;">
+              <i class="ri-file-zip-line" aria-hidden="true"></i> Descargar Paquete ZIP Ahora
             </button>
-            <button id="generatePdfBtn" class="btn-ghost full-width" style="justify-content: center; padding: 10px; color: var(--accent-cyan);">
-              <i class="ri-file-pdf-2-line"></i> Descargar Catálogo en PDF
+            <button type="button" id="generatePdfBtn" class="btn-ghost full-width" style="justify-content: center; padding: 10px; color: var(--accent-cyan);">
+              <i class="ri-file-pdf-2-line" aria-hidden="true"></i> Descargar Catálogo en PDF
             </button>
           </div>
         </div>

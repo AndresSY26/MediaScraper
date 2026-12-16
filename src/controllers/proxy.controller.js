@@ -25,11 +25,7 @@ class ProxyController {
     try {
       const safeMediaUrl = await UrlResolverService.assertSafeTarget(rawMediaUrl);
       const parsedUrl = new URL(safeMediaUrl);
-      let originReferer = `${parsedUrl.protocol}//${parsedUrl.hostname}/`;
-
-      if (parsedUrl.hostname.includes('phncdn.com') || parsedUrl.hostname.includes('pornhub')) {
-        originReferer = 'https://es.pornhub.com/';
-      }
+      const originReferer = `${parsedUrl.protocol}//${parsedUrl.hostname}/`;
 
       const requestHeaders = {
         'User-Agent': DEFAULT_USER_AGENT,

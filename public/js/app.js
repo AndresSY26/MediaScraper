@@ -1,4 +1,5 @@
 import { ThemeComponent } from './components/theme.component.js';
+import { ConsentComponent } from './components/consent.component.js';
 import { FullscreenComponent } from './components/fullscreen.component.js';
 import { DrawerComponent } from './components/drawer.component.js';
 import { GalleryComponent } from './components/gallery.component.js';
@@ -40,11 +41,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Navegación móvil accesible
+  const mobileNavBtn = document.getElementById('mobileNavToggleBtn');
+  const mobileNavPanel = document.getElementById('mobileNavPanel');
+  if (mobileNavBtn && mobileNavPanel) {
+    mobileNavBtn.addEventListener('click', () => {
+      const isOpen = mobileNavPanel.classList.toggle('active');
+      mobileNavBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileNavPanel.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNavPanel.classList.remove('active');
+        mobileNavBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   // Navegación activa
   document.querySelectorAll('.nav-link-item').forEach(link => {
     link.addEventListener('click', () => {
-      document.querySelectorAll('.nav-link-item').forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
+      if (link.getAttribute('href')?.startsWith('#')) {
+        document.querySelectorAll('.nav-link-item').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
     });
   });
 
@@ -73,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Inicialización de Componentes
   const theme = new ThemeComponent('themeToggleBtn', 'themeIcon');
+  const consent = new ConsentComponent();
   const fullscreen = new FullscreenComponent();
   const imageEditor = new ImageEditorComponent();
 

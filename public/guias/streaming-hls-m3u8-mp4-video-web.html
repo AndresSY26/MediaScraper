@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Arquitectura de Video Web: HLS (.m3u8), MP4 Progresivo y HTTP 206 — MediaScraper</title>
+  <meta name="description" content="Guía técnica sobre reproducción y auditoría de video en HTML5: diferencias entre MP4 progresivo y streaming adaptativo HLS (.m3u8), cabeceras HTTP 206 Partial Content y Web Audio API.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://media-scraper-seven.vercel.app/guias/streaming-hls-m3u8-mp4-video-web">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MediaScraper">
+  <meta property="og:title" content="Arquitectura de Video Web: HLS (.m3u8), MP4 Progresivo y HTTP 206">
+  <meta property="og:description" content="Entiende cómo funcionan las listas adaptativas HLS, el buffering por rangos de bytes y la decodificación de pistas de audio en el navegador.">
+  <meta property="og:url" content="https://media-scraper-seven.vercel.app/guias/streaming-hls-m3u8-mp4-video-web">
+  <meta property="og:image" content="https://media-scraper-seven.vercel.app/assets/og-cover.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2369620196115106" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-2369620196115106">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Arquitectura de Video Web: HLS (.m3u8), MP4 Progresivo y HTTP 206",
+    "description": "Explicación técnica sobre reproducción adaptativa HLS, peticiones HTTP 206 Range Requests y decodificación de audio con Web Audio API.",
+    "inLanguage": "es",
+    "datePublished": "2026-12-16",
+    "dateModified": "2026-12-16",
+    "author": { "@type": "Person", "name": "Andrés SY", "url": "https://andressy.dev" },
+    "publisher": { "@type": "Organization", "name": "MediaScraper", "url": "https://media-scraper-seven.vercel.app/" },
+    "mainEntityOfPage": "https://media-scraper-seven.vercel.app/guias/streaming-hls-m3u8-mp4-video-web"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="navbar">
+      <a href="/" class="brand" aria-label="MediaScraper Inicio">
+        <div class="brand-logo-wrapper">
+          <img src="/assets/logo.svg" alt="MediaScraper Logo" class="brand-logo-img" width="24" height="24" />
+        </div>
+        <span class="brand-title">MediaScraper</span>
+      </a>
+      <nav class="nav-links-desktop" aria-label="Navegación Principal">
+        <a href="/#toolSection" class="nav-link-item">Inspector Web</a>
+        <a href="/guias" class="nav-link-item active">Guías Técnicas</a>
+        <a href="/#faqSection" class="nav-link-item">Preguntas Frecuentes</a>
+        <a href="/acerca" class="nav-link-item">Acerca de</a>
+        <a href="/contacto" class="nav-link-item">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" type="button" class="icon-btn" title="Cambiar Tema" aria-label="Cambiar Tema Claro u Oscuro">
+          <i id="themeIcon" class="ri-moon-clear-line" aria-hidden="true"></i>
+        </button>
+        <button id="mobileNavToggleBtn" type="button" class="icon-btn mobile-nav-btn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobileNavPanel">
+          <i class="ri-menu-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Navegación Móvil">
+      <a href="/" class="mobile-nav-link"><i class="ri-radar-line" aria-hidden="true"></i> Inspector Multimedia</a>
+      <a href="/guias" class="mobile-nav-link active"><i class="ri-book-open-line" aria-hidden="true"></i> Guías Técnicas</a>
+      <a href="/acerca" class="mobile-nav-link"><i class="ri-information-line" aria-hidden="true"></i> Acerca de</a>
+      <a href="/contacto" class="mobile-nav-link"><i class="ri-mail-line" aria-hidden="true"></i> Contacto</a>
+    </nav>
+
+    <main class="article-layout">
+      <nav class="page-breadcrumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guias">Guías Técnicas</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Arquitectura de Video Web</span>
+      </nav>
+
+      <article>
+        <header class="article-header">
+          <span class="guide-category-pill">Video &amp; Streaming</span>
+          <h1>Arquitectura de Video Web: HLS (.m3u8), MP4 Progresivo, HTTP 206 y Web Audio</h1>
+          <p class="article-lead">
+            Reproducir video de manera fluida en todos los dispositivos requiere mucho más que insertar una etiqueta <code>&lt;video&gt;</code>. Comprender cómo negocia el navegador los rangos de bytes, los manifiestos adaptativos HLS y las pistas de audio permite diagnosticar fallos de reproducción y optimizar el consumo de ancho de banda.
+          </p>
+          <div class="article-meta-bar">
+            <span><i class="ri-user-line" aria-hidden="true"></i> Por Andrés SY</span>
+            <span><i class="ri-calendar-line" aria-hidden="true"></i> 16 de diciembre de 2026</span>
+            <span><i class="ri-time-line" aria-hidden="true"></i> 8 minutos de lectura</span>
+          </div>
+        </header>
+
+        <nav class="article-toc" aria-label="Tabla de contenidos">
+          <div class="article-toc-title"><i class="ri-list-ordered" aria-hidden="true"></i> Contenido de esta guía</div>
+          <ol>
+            <li><a href="#mp4-http206">Video progresivo MP4 y HTTP 206 Partial Content</a></li>
+            <li><a href="#hls-arquitectura">Cómo funciona el streaming adaptativo HLS (.m3u8)</a></li>
+            <li><a href="#cors-proxy">CORS, proxies de inspección y reescritura de segmentos</a></li>
+            <li><a href="#web-audio">Decodificación de audio local con Web Audio API</a></li>
+            <li><a href="#buenas-practicas">Buenas prácticas HTML5 para rendimiento y accesibilidad</a></li>
+          </ol>
+        </nav>
+
+        <div class="article-body">
+          <h2 id="mp4-http206">1. Video progresivo MP4 y HTTP 206 Partial Content</h2>
+          <p>
+            Cuando un sitio publica un clip corto en formato MP4 o WebM, utiliza entrega progresiva. Para que el usuario pueda saltar directamente al minuto 2:30 sin esperar a descargar los primeros 40 MB, el servidor debe soportar la cabecera <code>Accept-Ranges: bytes</code> y responder con el estado <strong>HTTP 206 Partial Content</strong> junto a <code>Content-Range</code>.
+          </p>
+          <p>
+            Además, es fundamental que el archivo MP4 haya sido procesado con el átomo <code>moov</code> (los metadatos de índice de fotogramas) al principio del archivo —conocido como <em>Fast Start</em> en FFmpeg mediante <code>-movflags +faststart</code>—. Si el átomo <code>moov</code> queda al final, el navegador se ve obligado a realizar múltiples saltos de lectura antes de pintar el primer fotograma.
+          </p>
+
+          <h2 id="hls-arquitectura">2. Cómo funciona el streaming adaptativo HLS (<code>.m3u8</code>)</h2>
+          <p>
+            Para videos largos o audiencias con conexiones variables, el enfoque progresivo resulta ineficiente: un usuario en móvil con cobertura limitada sufriría pausas constantes si se le fuerza a descargar un MP4 de 1080p. <strong>HLS (HTTP Live Streaming)</strong> resuelve esto dividiendo el video en segmentos cortos (de 2 a 6 segundos, usualmente <code>.ts</code> o <code>.m4s</code>) organizados en dos niveles de listas de texto plano:
+          </p>
+          <pre role="region" aria-label="Ejemplo de Master Playlist HLS" tabindex="0"><code>#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360
+360p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2800000,RESOLUTION=1280x720
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080
+1080p/index.m3u8</code></pre>
+          <p>
+            La <strong>Master Playlist</strong> enumera las variantes disponibles según resolución y tasa de bits (<code>BANDWIDTH</code>). En Safari, el elemento <code>&lt;video&gt;</code> interpreta HLS de manera nativa; en Chrome, Edge y Firefox, se utiliza Media Source Extensions (MSE) a través de librerías ligeras como <code>hls.js</code>, cargadas de forma diferida solo cuando realmente se detecta un flujo <code>.m3u8</code>.
+          </p>
+
+          <h2 id="cors-proxy">3. CORS, proxies de inspección y reescritura de segmentos</h2>
+          <p>
+            Al auditar flujos de video desde una aplicación web externa, las políticas de mismo origen (CORS) del navegador impiden leer directamente un archivo <code>.m3u8</code> alojado en otro dominio si el servidor origen no envía <code>Access-Control-Allow-Origin</code>. Por ello, los inspectores técnicos utilizan un proxy en streaming que reenvía la cabecera <code>Range</code> del cliente y reescribe las rutas relativas de los segmentos dentro del manifiesto para mantener la reproducción intacta sin almacenar archivos en disco.
+          </p>
+          <div class="article-callout">
+            <strong>Seguridad ante todo:</strong> Todo proxy multimedia en producción debe validar estrictamente la URL de destino contra ataques SSRF (bloqueando direcciones IP privadas y metadatos internos) y cancelar las conexiones salientes en cuanto el cliente cierra el reproductor mediante <code>AbortController</code>.
+          </div>
+
+          <h2 id="web-audio">4. Decodificación de audio local con Web Audio API</h2>
+          <p>
+            Uno de los avances más útiles del navegador moderno es la posibilidad de procesar pistas de audio sin instalar software ni depender de procesos pesados de FFmpeg en el servidor. Mediante <code>AudioContext.decodeAudioData()</code>, el navegador decodifica los canales PCM de un contenedor de video compatible directamente en memoria, permitiendo construir un encabezado binario <strong>RIFF WAVE (16-bit PCM)</strong> y ofrecer la pista sonora al usuario con latencia mínima.
+          </p>
+          <p>
+            Para proteger la estabilidad de memoria en dispositivos móviles, es buena práctica acotar el tamaño máximo decodificado en cliente (por ejemplo, 75 MB) y recurrir a una descarga directa en streaming cuando se trate de transmisiones muy extensas.
+          </p>
+
+          <h2 id="buenas-practicas">5. Buenas prácticas HTML5 para rendimiento y accesibilidad</h2>
+          <ul>
+            <li>Incluye siempre un atributo <code>poster</code> optimizado en WebP/AVIF y dimensiones explícitas (<code>width</code> y <code>height</code>) para evitar saltos CLS antes de que cargue el primer fotograma.</li>
+            <li>Usa <code>preload="metadata"</code> en lugar de <code>preload="auto"</code> cuando muestres varios videos en una misma página para no saturar la red del visitante.</li>
+            <li>Proporciona pistas de subtítulos con <code>&lt;track kind="captions"&gt;</code> en formato WebVTT (<code>.vtt</code>) para accesibilidad y comprensión sin sonido.</li>
+            <li>Nunca reproduzcas audio automáticamente al cargar una página; si usas videos de ambiente, configúralos con <code>muted</code> y controles accesibles para pausar.</li>
+          </ul>
+        </div>
+
+        <section class="article-cta-box">
+          <div>
+            <h2>Inspecciona los flujos de video de tus páginas</h2>
+            <p>Prueba el reproductor HTML5 integrado con soporte HLS diferido, Picture-in-Picture y decodificación de audio.</p>
+          </div>
+          <a href="/#toolSection" class="btn-primary-lg"><i class="ri-movie-2-line" aria-hidden="true"></i> Ir al Inspector</a>
+        </section>
+
+        <section class="author-bio-card" aria-label="Sobre el autor">
+          <div class="author-avatar" aria-hidden="true">AS</div>
+          <div>
+            <h3>Andrés SY — Equipo Editorial MediaScraper</h3>
+            <p>Desarrollador enfocado en streaming HTTP, optimización de medios en navegadores y arquitectura serverless.</p>
+          </div>
+        </section>
+
+        <section class="related-guides-section" aria-labelledby="relatedHeading">
+          <h2 id="relatedHeading">Guías Relacionadas</h2>
+          <div class="editorial-grid-2">
+            <a href="/guias/optimizacion-imagenes-web-avif-webp" class="guide-card">
+              <span class="guide-category-pill">Rendimiento &amp; CWV</span>
+              <h3 class="guide-card-title">Optimización de imágenes web en 2026: AVIF, WebP y SVG</h3>
+              <p class="guide-card-excerpt">Aprende a optimizar posters de video e imágenes hero para mejorar tu puntuación LCP.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+            <a href="/guias/scraping-etico-robots-txt-derechos-autor" class="guide-card">
+              <span class="guide-category-pill">Ética &amp; Cumplimiento</span>
+              <h3 class="guide-card-title">Web scraping responsable, robots.txt y derechos de autor</h3>
+              <p class="guide-card-excerpt">Buenas prácticas de seguridad SSRF, límites de tasa y cumplimiento legal en inspección web.</p>
+              <span class="guide-read-link">Leer guía <i class="ri-arrow-right-line" aria-hidden="true"></i></span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer-expanded">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="/" class="brand"><div class="brand-logo-wrapper"><img src="/assets/logo.svg" alt="MediaScraper" class="brand-logo-img" width="24" height="24" /></div><span class="brand-title">MediaScraper</span></a>
+          <p>Plataforma web y biblioteca técnica para auditoría multimedia e ingeniería frontend.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Plataforma</h3>
+          <ul class="footer-links-list">
+            <li><a href="/">Inspector Multimedia</a></li>
+            <li><a href="/guias">Centro de Guías</a></li>
+            <li><a href="/acerca">Acerca de</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Más Guías</h3>
+          <ul class="footer-links-list">
+            <li><a href="/guias/auditoria-multimedia-seo-accesibilidad">Auditoría SEO y Alt</a></li>
+            <li><a href="/guias/ia-en-el-navegador-tensorflow-ocr">IA Local y OCR</a></li>
+            <li><a href="/guias/teoria-del-color-paletas-hex-diseno-ui">Paletas HEX y WCAG</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links-list">
+            <li><a href="/privacidad">Política de Privacidad</a></li>
+            <li><a href="/terminos">Términos de Uso</a></li>
+            <li><a href="/contacto">Contacto y DMCA</a></li>
+            <li><button type="button" data-open-consent>Preferencias de Cookies</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 MediaScraper.</span>
+        <span>Artículo técnico original</span>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/js/contentPage.js"></script>
+</body>
+</html>
