@@ -261,6 +261,11 @@ test('10. Cumplimiento Google AdSense: contenido editorial sustancial, sitemap, 
   assert.match(sitemapText, /\/guias\/optimizacion-imagenes-web-avif-webp/);
   assert.match(sitemapText, /\/privacidad/);
 
+  const gscRes = await fetch(`${baseUrl}/googlefe68a6fbe0ca4a3c.html`);
+  assert.equal(gscRes.status, 200);
+  const gscText = (await gscRes.text()).trim();
+  assert.equal(gscText, 'google-site-verification: googlefe68a6fbe0ca4a3c.html');
+
   const editorialRoutes = [
     '/',
     '/guias',

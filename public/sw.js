@@ -62,13 +62,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Pass-through estricto para orígenes externos (AdSense, TensorFlow, Tesseract, Fonts), API, ads.txt, robots.txt, sitemap.xml y Range
+  // Pass-through estricto para orígenes externos (AdSense, TensorFlow, Tesseract, Fonts), API, ads.txt, robots.txt, sitemap.xml, verificación GSC y Range
   if (
     reqUrl.origin !== self.location.origin ||
     reqUrl.pathname.startsWith('/api/') ||
     reqUrl.pathname === '/ads.txt' ||
     reqUrl.pathname === '/robots.txt' ||
     reqUrl.pathname === '/sitemap.xml' ||
+    reqUrl.pathname === '/googlefe68a6fbe0ca4a3c.html' ||
     reqUrl.pathname === '/sw.js' ||
     event.request.headers.has('range')
   ) {
