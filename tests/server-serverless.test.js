@@ -223,6 +223,20 @@ test('7. Exportación ZIP en streaming funciona en memoria sin requerir escritur
   // Firma mágica PK\x03\x04 de archivo ZIP válido
   assert.equal(zipBuffer[0], 0x50);
   assert.equal(zipBuffer[1], 0x4b);
+
+  // Regresión Node 20+: POST con items remotos tras lectura de body NO debe abortar prematuramente ni colgar la respuesta
+  const remoteZipRes = await fetch(`${baseUrl}/api/export-zip`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: [{ url: 'http://127.0.0.1/blocked.png', filename: 'blocked.png' }]
+    })
+  });
+  assert.equal(remoteZipRes.status, 200);
+  const remoteZipBuf = Buffer.from(await remoteZipRes.arrayBuffer());
+  assert.ok(remoteZipBuf.length >= 22, 'Debe devolver un ZIP válido cerrado incluso si un item remoto falla SSRF');
+  assert.equal(remoteZipBuf[0], 0x50);
+  assert.equal(remoteZipBuf[1], 0x4b);
 });
 
 test('8. Validación sintáctica de todos los módulos ES del frontend y Service Worker', () => {

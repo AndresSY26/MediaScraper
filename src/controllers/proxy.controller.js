@@ -20,7 +20,7 @@ class ProxyController {
         abortController.abort();
       }
     };
-    req.on('close', onClientClose);
+    res.on('close', onClientClose);
 
     try {
       const safeMediaUrl = await UrlResolverService.assertSafeTarget(rawMediaUrl);
@@ -125,7 +125,7 @@ class ProxyController {
       }
       return res.status(502).json({ error: 'Error en la transmisión del recurso remoto.', status: 502 });
     } finally {
-      req.off('close', onClientClose);
+      res.off('close', onClientClose);
     }
   }
 }

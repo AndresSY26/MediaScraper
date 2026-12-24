@@ -20,7 +20,7 @@ class DownloadController {
         abortController.abort();
       }
     };
-    req.on('close', onClientClose);
+    res.on('close', onClientClose);
 
     try {
       // Desenvolver /api/proxy?url=... si proviene del reproductor o tarjeta UI y validar anti-SSRF
@@ -87,7 +87,7 @@ class DownloadController {
       }
       return res.status(502).json({ error: 'Error en la descarga del archivo multimedia remoto.', status: 502 });
     } finally {
-      req.off('close', onClientClose);
+      res.off('close', onClientClose);
     }
   }
 

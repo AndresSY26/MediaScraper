@@ -26,8 +26,8 @@ class ZipExportService {
         activeAbortController.abort();
       }
     };
-    if (req && typeof req.on === 'function') {
-      req.on('close', onClientClose);
+    if (res && typeof res.on === 'function') {
+      res.on('close', onClientClose);
     }
 
     const archive = archiver('zip', {
@@ -151,8 +151,8 @@ class ZipExportService {
         await archive.finalize();
       }
     } finally {
-      if (req && typeof req.off === 'function') {
-        req.off('close', onClientClose);
+      if (res && typeof res.off === 'function') {
+        res.off('close', onClientClose);
       }
     }
   }
