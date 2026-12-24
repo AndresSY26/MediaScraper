@@ -103,7 +103,10 @@ class ZipExportService {
             timeout: 12000,
             maxContentLength: config.maxZipItemBytes,
             signal: activeAbortController.signal,
-            validateStatus: (status) => status >= 200 && status < 400
+            validateStatus: (status) => status >= 200 && status < 400,
+            beforeRedirect: (opts) => {
+              if (opts && opts.href) UrlResolverService.validatePublicHttpUrl(opts.href);
+            }
           });
 
           const pass = new PassThrough();

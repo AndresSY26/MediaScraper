@@ -42,7 +42,12 @@ test('1. Cold start Serverless: server.js y api/index.js exportan instancia Expr
   assert.equal(vercelJson.version, 2);
   assert.ok(vercelJson.functions['api/index.js']);
   assert.equal(vercelJson.functions['api/index.js'].maxDuration, 60);
+  assert.notEqual(vercelJson.cleanUrls, true, 'cleanUrls: true rompe el rewrite de /api/(.*) hacia /api/index.js y redirige archivos HTML de verificación GSC');
   assert.ok(Array.isArray(vercelJson.rewrites));
+  const apiRewrite = vercelJson.rewrites.find(r => r.source === '/api/(.*)');
+  assert.deepEqual(apiRewrite, { source: '/api/(.*)', destination: '/api/index.js' });
+  assert.ok(vercelJson.rewrites.some(r => r.source === '/guias' && r.destination === '/guias/index.html'));
+  assert.ok(vercelJson.rewrites.some(r => r.source === '/privacidad' && r.destination === '/privacidad.html'));
 });
 
 test('2. Endpoints base: /api/health, index.html, sw.js, ads.txt, robots.txt y 404 API JSON', async () => {

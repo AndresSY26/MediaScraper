@@ -17,7 +17,9 @@ export class ApiService {
 
     const rawText = await response.text().catch(() => '');
     let friendlyError = 'Error inesperado al procesar la respuesta del servidor.';
-    if (response.status === 504) {
+    if (response.status === 404) {
+      friendlyError = 'El endpoint del servidor no está disponible temporalmente (404). Intenta recargar la página o prueba en unos segundos.';
+    } else if (response.status === 504) {
       friendlyError = 'El sitio objetivo tardó demasiado en responder (Tiempo límite agotado). Intenta desactivar el Scraping Profundo.';
     } else if (response.status === 413) {
       friendlyError = 'La solicitud excede el tamaño máximo permitido por el servidor.';

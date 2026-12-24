@@ -1061,6 +1061,13 @@
   transform: scale(0.96);
 }
 
+#btnText,
+#btnLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Deep Scrape Toggle Switch */
 .deep-scrape-bar {
   margin-top: 20px;
@@ -1081,7 +1088,9 @@
 
 .switch-track {
   width: 48px;
+  min-width: 48px;
   height: 26px;
+  flex-shrink: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-full);
@@ -1113,6 +1122,8 @@
 }
 
 .switch-text {
+  flex: 1;
+  min-width: 0;
   font-size: 0.9rem;
   color: var(--text-secondary);
 }

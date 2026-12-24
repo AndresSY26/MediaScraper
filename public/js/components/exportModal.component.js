@@ -175,10 +175,14 @@ export class ExportModalComponent {
 
     try {
       const startTime = performance.now();
+      const payloadItems = selectedItems.map(item => ({
+        url: item.url || item.proxyUrl,
+        filename: item.filename
+      }));
       const response = await fetch('/api/export-zip', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: selectedItems }),
+        body: JSON.stringify({ items: payloadItems }),
         signal: this.abortController.signal
       });
 
